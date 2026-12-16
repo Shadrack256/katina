@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subjects — Katikamu SDA Secondary School</title>
+  <meta name="description" content="Subjects offered at Katikamu SDA Secondary School — browse O-Level and A-Level subjects by department, level or name.">
+  <meta name="theme-color" content="#1B2A5B">
+
+  <meta property="og:title" content="Subjects — Katikamu SDA SS">
+  <meta property="og:description" content="Browse every subject offered at Katikamu SDA Secondary School.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/og/og-subjects.jpg">
+
+  <link rel="icon" type="image/png" href="assets/images/logo/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Page-only polish: hover on programme cards (the base CSS has no .programme-card:hover) -->
+  <style>
+    .programme-card { transition: box-shadow 0.25s ease, transform 0.25s ease; }
+    .programme-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       HEADER
+       ========================================================= -->
+  <header class="kat-header">
+
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div class="social-icons-top">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <div class="topbar-links">
+          <a href="apply.html"><i class="fa-solid fa-graduation-cap"></i> Apply Now</a>
+          <a href="portal.html"><i class="fa-solid fa-right-to-bracket"></i> Student Portal</a>
+          <a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="infobar">
+      <div class="container infobar-inner">
+        <a href="index.html" class="kat-logo">
+          <img src="assets/images/logo/logo.png" alt="Katikamu SDA Secondary School crest" class="kat-logo-img">
+          <span class="kat-logo-text">
+            <span class="name">Katikamu SDA SS</span>
+            <span class="tagline">Nakaseke · Fear God And Strive</span>
+          </span>
+        </a>
+        <div class="infobar-contact">
+          <div class="infobar-item">
+            <span class="icon-circle-mini"><i class="fa-solid fa-phone"></i></span>
+            <span>
+              <span class="label">Call Us</span>
+              <span class="value">[+256 XXX XXX XXX]</span>
+            </span>
+          </div>
+          <div class="infobar-item">
+            <span class="icon-circle-mini"><i class="fa-solid fa-envelope"></i></span>
+            <span>
+              <span class="label">Email</span>
+              <span class="value">[info@katikamusda.ac.ug]</span>
+            </span>
+          </div>
+          <div class="infobar-item">
+            <span class="icon-circle-mini"><i class="fa-solid fa-location-dot"></i></span>
+            <span>
+              <span class="label">Location</span>
+              <span class="value">Nakaseke District, Uganda</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-navbar" aria-label="Main navigation">
+      <div class="navbar-inner">
+
+        <a href="index.html" class="kat-logo navbar-logo">
+          <img src="assets/images/logo/logo.png" alt="Katikamu SDA SS" class="kat-logo-img">
+          <span class="kat-logo-text">
+            <span class="name">Katikamu SDA SS</span>
+            <span class="tagline">Fear God And Strive</span>
+          </span>
+        </a>
+
+        <div class="kat-nav">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li>
+              <a href="about.html">About <i class="fa-solid fa-chevron-down chev"></i></a>
+              <div class="dropdown-panel">
+                <a href="about.html">Our School</a>
+                <a href="history.html">History &amp; Milestones</a>
+                <a href="mission-vision.html">Mission, Vision &amp; Values</a>
+                <a href="anthem.html">School Anthem</a>
+                <a href="governance.html">Governance</a>
+                <a href="staff.html">Staff Directory</a>
+              </div>
+            </li>
+            <li class="active">
+              <a href="academics.html">Academics <i class="fa-solid fa-chevron-down chev"></i></a>
+              <div class="dropdown-panel">
+                <a href="academics.html">Overview</a>
+                <a href="subjects.html">Subjects</a>
+                <a href="departments.html">Departments</a>
+                <a href="timetable.html">Timetables</a>
+                <a href="calendar.html">Academic Calendar</a>
+              </div>
+            </li>
+            <li>
+              <a href="admissions.html">Admissions <i class="fa-solid fa-chevron-down chev"></i></a>
+              <div class="dropdown-panel">
+                <a href="admissions.html">Overview</a>
+                <a href="requirements.html">Requirements</a>
+                <a href="fees.html">Fee Structure</a>
+                <a href="apply.html">Apply Now</a>
+                <a href="admission-lists.html">Admission Lists</a>
+                <a href="faq.html">FAQ</a>
+              </div>
+            </li>
+            <li>
+              <a href="student-life.html">Student Life <i class="fa-solid fa-chevron-down chev"></i></a>
+              <div class="dropdown-panel">
+                <a href="student-life.html">Overview</a>
+                <a href="clubs.html">Clubs &amp; Societies</a>
+                <a href="sports.html">Sports</a>
+              </div>
+            </li>
+            <li>
+              <a href="news.html">News &amp; Events <i class="fa-solid fa-chevron-down chev"></i></a>
+              <div class="dropdown-panel">
+                <a href="news.html">Latest News</a>
+                <a href="events.html">Upcoming Events</a>
+                <a href="gallery.html">Photo Gallery</a>
+              </div>
+            </li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="navbar-right">
+          <form class="nav-search" role="search" onsubmit="return false;">
+            <input type="search" placeholder="Search..." aria-label="Search">
+            <button type="submit" aria-label="Submit search"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </form>
+          <button class="hamburger-btn" aria-label="Open menu" id="hamburgerBtn">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+      </div>
+    </nav>
+
+  </header>
+
+  <!-- =========================================================
+       MOBILE SIDEBAR
+       ========================================================= -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <aside class="mobile-sidebar" id="mobileSidebar" aria-label="Mobile navigation">
+    <div class="mobile-sidebar-head">
+      <a href="index.html" class="kat-logo">
+        <img src="assets/images/logo/logo.png" alt="Katikamu SDA SS">
+      </a>
+      <button class="close-btn" aria-label="Close menu" id="mobileClose">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="mobile-sidebar-body">
+      <a href="index.html">Home</a>
+
+      <div class="section-label">About</div>
+      <a href="about.html">Our School</a>
+      <a href="history.html" class="sub">History &amp; Milestones</a>
+      <a href="mission-vision.html" class="sub">Mission, Vision &amp; Values</a>
+      <a href="anthem.html" class="sub">School Anthem</a>
+      <a href="governance.html" class="sub">Governance</a>
+      <a href="staff.html" class="sub">Staff Directory</a>
+
+      <div class="section-label">Academics</div>
+      <a href="academics.html">Academics Overview</a>
+      <a href="subjects.html" class="sub active">Subjects</a>
+      <a href="departments.html" class="sub">Departments</a>
+      <a href="timetable.html" class="sub">Timetables</a>
+      <a href="calendar.html" class="sub">Academic Calendar</a>
+
+      <div class="section-label">Admissions</div>
+      <a href="admissions.html">Admissions Overview</a>
+      <a href="requirements.html" class="sub">Requirements</a>
+      <a href="fees.html" class="sub">Fee Structure</a>
+      <a href="apply.html" class="sub">Apply Now</a>
+      <a href="admission-lists.html" class="sub">Admission Lists</a>
+      <a href="faq.html" class="sub">FAQ</a>
+
+      <div class="section-label">Student Life</div>
+      <a href="student-life.html">Student Life</a>
+      <a href="clubs.html" class="sub">Clubs &amp; Societies</a>
+      <a href="sports.html" class="sub">Sports</a>
+
+      <div class="section-label">News &amp; Events</div>
+      <a href="news.html">Latest News</a>
+      <a href="events.html">Upcoming Events</a>
+      <a href="gallery.html">Photo Gallery</a>
+
+      <div class="section-label">More</div>
+      <a href="policies.html">School Policies</a>
+      <a href="shop.html">School Shop</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="mobile-sidebar-foot">
+      <a href="apply.html" class="btn btn-accent">Apply Now</a>
+      <a href="contact.html" class="btn btn-outline-navy">Contact</a>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       MAIN
+       ========================================================= -->
+  <main>
+
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
+    <section class="hero hero-sm"
+             style="background-image: url('assets/images/hero/hero-about.jpg');"
+             aria-labelledby="subjHeroHeading">
+      <div class="hero-inner container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> &nbsp;/&nbsp;
+          <a href="academics.html">Academics</a> &nbsp;/&nbsp;
+          <span>Subjects</span>
+        </nav>
+        <span class="hero-badge">Subjects</span>
+        <h1 id="subjHeroHeading">Browse Our Subjects</h1>
+        <p class="lead">Every subject offered at Katikamu SDA Secondary School — filter by level, department or search by name.</p>
+      </div>
+
+      <div class="wave-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+          <path d="M0,80 C240,140 480,140 720,80 C960,20 1200,20 1440,80 L1440,140 L0,140 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SUBJECT CATALOGUE
+         ===================================================== -->
+    <section aria-labelledby="catalogueHeading">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Subject Catalogue</span>
+          <h2 id="catalogueHeading">All Subjects</h2>
+          <p>Use the filters below to find the subjects you are looking for.</p>
+        </div>
+
+        <div class="catalogue-layout">
+
+          <!-- ============================================
+               FILTER SIDEBAR — Department radios
+               ============================================ -->
+          <aside class="filter-sidebar" aria-label="Filter by department">
+            <div class="filter-head">DEPARTMENT</div>
+
+            <label data-dept="all" class="active">
+              <input type="radio" name="dept" value="all" checked>
+              All Departments
+            </label>
+            <label data-dept="sciences">
+              <input type="radio" name="dept" value="sciences">
+              Sciences
+            </label>
+            <label data-dept="mathematics">
+              <input type="radio" name="dept" value="mathematics">
+              Mathematics
+            </label>
+            <label data-dept="languages">
+              <input type="radio" name="dept" value="languages">
+              Languages
+            </label>
+            <label data-dept="humanities">
+              <input type="radio" name="dept" value="humanities">
+              Humanities
+            </label>
+            <label data-dept="ict">
+              <input type="radio" name="dept" value="ict">
+              ICT &amp; Computer Studies
+            </label>
+            <label data-dept="vocational">
+              <input type="radio" name="dept" value="vocational">
+              Vocational
+            </label>
+          </aside>
+
+          <!-- ============================================
+               MAIN CATALOGUE AREA
+               ============================================ -->
+          <div>
+
+            <!-- Search -->
+            <div class="search-row">
+              <input type="search"
+                     class="search-input"
+                     id="catalogueSearch"
+                     placeholder="Search subjects by name, code or department..."
+                     aria-label="Search subjects">
+            </div>
+
+            <!-- Level pills -->
+            <div class="pill-filters" role="tablist" aria-label="Filter by level">
+              <button type="button" class="pill-filter active" data-level="all" data-label="All Levels">
+                All&nbsp;<span class="count" data-count-for="all">21</span>
+              </button>
+              <button type="button" class="pill-filter" data-level="o-level" data-label="O-Level">
+                O-Level&nbsp;<span class="count" data-count-for="o-level">12</span>
+              </button>
+              <button type="button" class="pill-filter" data-level="a-level" data-label="A-Level">
+                A-Level&nbsp;<span class="count" data-count-for="a-level">9</span>
+              </button>
+            </div>
+
+            <!-- Active chip + result count -->
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom: var(--space-3);">
+              <div class="active-chip" id="activeChip" style="display:none; margin-bottom:0;">
+                <i class="fa-solid fa-filter" style="color:var(--kat-maroon);"></i>
+                <span id="activeChipText"></span>
+                <button type="button" aria-label="Clear all filters" id="activeChipClear">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+              <span id="resultCount" style="font-size:0.88rem; color:var(--kat-gray-500); font-weight:600;"></span>
+            </div>
+
+            <!-- Faculty banner (shown when a department is selected) -->
+            <div class="faculty-banner" id="facultyBanner" style="display:none;">
+              <div class="faculty-banner-item" id="facultyBannerItem">
+                <div class="faculty-banner-overlay">
+                  <div class="faculty-banner-text">
+                    <span class="eyebrow gold" id="facultyBannerTag"></span>
+                    <h3 id="facultyBannerTitle"></h3>
+                    <p id="facultyBannerDesc"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============================================
+                 PROGRAMME GRID
+                 ============================================ -->
+            <div class="programme-grid" id="programmeGrid">
+
+              <!-- ============ O-LEVEL ============ -->
+
+              <!-- Mathematics (O) -->
+              <div class="programme-card card"
+                   data-level="o-level"
+                   data-dept="mathematics"
+                   data-search="mathematics math mat o-level sen 1-4">
+                <img src="assets/images/subjects/mathematics.jpg" alt="Mathematics">
+                <div class="body">
+                  <div class="eyebrow">O-Level</div>
+                  <h4>Mathematics</h4>
+                  <div class="code">MAT</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+              <!-- English Language (O) -->
+              <div class="programme-card card"
+                   data-level="o-level"
+                   data-dept="languages"
+                   data-search="english language eng o-level sen 1-4">
+                <img src="assets/images/subjects/english.jpg" alt="English Language">
+                <div class="body">
+                  <div class="eyebrow">O-Level</div>
+                  <h4>English Language</h4>
+                  <div class="code">ENG</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+              <!-- Physics (O) -->
+              <div class="programme-card card"
+                   data-level="o-level"
+                   data-dept="sciences"
+                   data-search="physics phy sciences o-level sen 1-4">
+                <img src="assets/images/subjects/physics.jpg" alt="Physics">
+                <div class="body">
+                  <div class="eyebrow">O-Level</div>
+                  <h4>Physics</h4>
+                  <div class="code">PHY</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+              <!-- Chemistry (O) -->
+              <div class="programme-card card"
+                   data-level="o-level"
+                   data-dept="sciences"
+                   data-search="chemistry che sciences o-level sen 1-4">
+                <img src="assets/images/subjects/chemistry.jpg" alt="Chemistry">
+                <div class="body">
+                  <div class="eyebrow">O-Level</div>
+                  <h4>Chemistry</h4>
+                  <div class="code">CHE</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+              <!-- Biology (O) -->
+              <div class="programme-card card"
+                   data-level="o-level"
+                   data-dept="sciences"
+                   data-search="biology bio sciences o-level sen 1-4">
+                <img src="assets/images/subjects/biology.jpg" alt="Biology">
+                <div class="body">
+                  <div class="eyebrow">O-Level</div>
+                  <h4>Biology</h4>
+                  <div class="code">BIO</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+              <!-- Geography (O) -->
+              <div class="programme-card card"
+                   data-level="o-level"
+                   data-dept="humanities"
+                   data-search="geography geo humanities o-level sen 1-4">
+                <img src="assets/images/subjects/geography.jpg" alt="Geography">
+                <div class="body">
+                  <div class="eyebrow">O-Level</div>
+                  <h4>Geography</h4>
+                  <div class="code">GEO</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+              <!-- History (O) -->
+              <div class="programme-card card"
+                   data-level="o-level"
+                   data-dept="humanities"
+                   data-search="history his humanities o-level sen 1-4">
+                <img src="assets/images/subjects/history.jpg" alt="History">
+                <div class="body">
+                  <div class="eyebrow">O-Level</div>
+                  <h4>History</h4>
+                  <div class="code">HIS</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+              <!-- CRE (O) -->
+              <div class="programme-card card"
+                   data-level="o-level"
+                   data-dept="humanities"
+                   data-search="christian religious education cre humanities o-level sen 1-4">
+                <img src="assets/images/subjects/cre.jpg" alt="Christian Religious Education">
+                <div class="body">
+                  <div class="eyebrow">O-Level</div>
+                  <h4>Christian Religious Education</h4>
+                  <div class="code">CRE</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+              <!-- Entrepreneurship (O) -->
+              <div class="programme-card card"
+                   data-level="o-level"
+                   data-dept="humanities"
+                   data-search="entrepreneurship ent humanities o-level sen 1-4">
+                <img src="assets/images/subjects/entrepreneurship.jpg" alt="Entrepreneurship">
+                <div class="body">
+                  <div class="eyebrow">O-Level</div>
+                  <h4>Entrepreneurship</h4>
+                  <div class="code">ENT</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+              <!-- Computer Studies (O) -->
+              <div class="programme-card card"
+                   data-level="o-level"
+                   data-dept="ict"
+                   data-search="computer studies cst ict o-level sen 1-4">
+                <img src="assets/images/subjects/computer.jpg" alt="Computer Studies">
+                <div class="body">
+                  <div class="eyebrow">O-Level</div>
+                  <h4>Computer Studies</h4>
+                  <div class="code">CST</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+              <!-- Agriculture (O) -->
+              <div class="programme-card card"
+                   data-level="o-level"
+                   data-dept="vocational"
+                   data-search="agriculture agr vocational o-level sen 1-4">
+                <img src="assets/images/subjects/agriculture.jpg" alt="Agriculture">
+                <div class="body">
+                  <div class="eyebrow">O-Level</div>
+                  <h4>Agriculture</h4>
+                  <div class="code">AGR</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+              <!-- Fine Art (O) -->
+              <div class="programme-card card"
+                   data-level="o-level"
+                   data-dept="vocational"
+                   data-search="fine art far vocational o-level sen 1-4">
+                <img src="assets/images/subjects/fine-art.jpg" alt="Fine Art">
+                <div class="body">
+                  <div class="eyebrow">O-Level</div>
+                  <h4>Fine Art</h4>
+                  <div class="code">FAR</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+              <!-- ============ A-LEVEL ============ -->
+
+              <!-- Mathematics (A) -->
+              <div class="programme-card card"
+                   data-level="a-level"
+                   data-dept="mathematics"
+                   data-search="mathematics math mat a-level sen 5-6 principal">
+                <img src="assets/images/subjects/mathematics.jpg" alt="Mathematics (A-Level)">
+                <div class="body">
+                  <div class="eyebrow">A-Level</div>
+                  <h4>Mathematics</h4>
+                  <div class="code">MAT</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+              <!-- Physics (A) -->
+              <div class="programme-card card"
+                   data-level="a-level"
+                   data-dept="sciences"
+                   data-search="physics phy sciences a-level sen 5-6">
+                <img src="assets/images/subjects/physics.jpg" alt="Physics (A-Level)">
+                <div class="body">
+                  <div class="eyebrow">A-Level</div>
+                  <h4>Physics</h4>
+                  <div class="code">PHY</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+              <!-- Chemistry (A) -->
+              <div class="programme-card card"
+                   data-level="a-level"
+                   data-dept="sciences"
+                   data-search="chemistry che sciences a-level sen 5-6">
+                <img src="assets/images/subjects/chemistry.jpg" alt="Chemistry (A-Level)">
+                <div class="body">
+                  <div class="eyebrow">A-Level</div>
+                  <h4>Chemistry</h4>
+                  <div class="code">CHE</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+              <!-- Biology (A) -->
+              <div class="programme-card card"
+                   data-level="a-level"
+                   data-dept="sciences"
+                   data-search="biology bio sciences a-level sen 5-6">
+                <img src="assets/images/subjects/biology.jpg" alt="Biology (A-Level)">
+                <div class="body">
+                  <div class="eyebrow">A-Level</div>
+                  <h4>Biology</h4>
+                  <div class="code">BIO</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+              <!-- Economics (A) -->
+              <div class="programme-card card"
+                   data-level="a-level"
+                   data-dept="humanities"
+                   data-search="economics eco humanities a-level sen 5-6">
+                <img src="assets/images/subjects/economics.jpg" alt="Economics">
+                <div class="body">
+                  <div class="eyebrow">A-Level</div>
+                  <h4>Economics</h4>
+                  <div class="code">ECO</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+              <!-- History (A) -->
+              <div class="programme-card card"
+                   data-level="a-level"
+                   data-dept="humanities"
+                   data-search="history his humanities a-level sen 5-6">
+                <img src="assets/images/subjects/history.jpg" alt="History (A-Level)">
+                <div class="body">
+                  <div class="eyebrow">A-Level</div>
+                  <h4>History</h4>
+                  <div class="code">HIS</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+              <!-- Divinity (A) -->
+              <div class="programme-card card"
+                   data-level="a-level"
+                   data-dept="humanities"
+                   data-search="divinity div religious studies humanities a-level sen 5-6">
+                <img src="assets/images/subjects/divinity.jpg" alt="Divinity">
+                <div class="body">
+                  <div class="eyebrow">A-Level</div>
+                  <h4>Divinity</h4>
+                  <div class="code">DIV</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+              <!-- ICT (A) -->
+              <div class="programme-card card"
+                   data-level="a-level"
+                   data-dept="ict"
+                   data-search="ict computer ict a-level sen 5-6">
+                <img src="assets/images/subjects/ict.jpg" alt="ICT">
+                <div class="body">
+                  <div class="eyebrow">A-Level</div>
+                  <h4>ICT</h4>
+                  <div class="code">ICT</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+              <!-- Literature (A) -->
+              <div class="programme-card card"
+                   data-level="a-level"
+                   data-dept="languages"
+                   data-search="literature english lit languages a-level sen 5-6">
+                <img src="assets/images/subjects/literature.jpg" alt="Literature in English">
+                <div class="body">
+                  <div class="eyebrow">A-Level</div>
+                  <h4>Literature in English</h4>
+                  <div class="code">LIT</div>
+                  <div class="chevron-link">View details <i class="fa-solid fa-chevron-right"></i></div>
+                </div>
+              </div>
+
+            </div><!-- /.programme-grid -->
+
+            <!-- ============================================
+                 NO RESULTS
+                 ============================================ -->
+            <div id="noResults" style="display:none; text-align:center; padding: var(--space-6) var(--space-4);">
+              <i class="fa-solid fa-magnifying-glass" style="font-size:2.4rem; color:var(--kat-gray-300); margin-bottom:var(--space-3);"></i>
+              <h3 style="color:var(--kat-gray-500);">No subjects match your filters</h3>
+              <p style="color:var(--kat-gray-300);">Try adjusting your search or clearing your filters.</p>
+              <button type="button" class="btn btn-outline-navy btn-sm" id="noResultsClear">
+                <i class="fa-solid fa-rotate-left"></i> Clear Filters
+              </button>
+            </div>
+
+          </div><!-- /main catalogue area -->
+
+        </div><!-- /.catalogue-layout -->
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CTA BANNER
+         ===================================================== -->
+    <section class="cta-banner" aria-labelledby="ctaHeading">
+      <div class="container">
+        <div class="icon-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+        <span class="eyebrow gold">Ready to Apply?</span>
+        <h2 id="ctaHeading">Come Study With Us</h2>
+        <p>Applications are open. Learn more about the requirements and the application process.</p>
+        <div class="ctas">
+          <a href="apply.html" class="btn btn-gold">Apply Now</a>
+          <a href="admissions.html" class="btn btn-outline">Admissions Overview</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="kat-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <div class="logo-row">
+            <img src="assets/images/logo/logo.png" alt="Katikamu SDA Secondary School">
+            <div>
+              <div style="color:#fff;font-weight:800;font-size:1rem;">Katikamu SDA SS</div>
+              <div style="font-size:0.72rem;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.06em;">Nakaseke, Uganda</div>
+            </div>
+          </div>
+          <p class="motto">Fear God And Strive</p>
+          <p>A Seventh-day Adventist secondary school dedicated to academic excellence, Christian character and service to community.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="academics.html">Academics</a></li>
+            <li><a href="admissions.html">Admissions</a></li>
+            <li><a href="student-life.html">Student Life</a></li>
+            <li><a href="news.html">News &amp; Events</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="fees.html">Fee Structure</a></li>
+            <li><a href="timetable.html">Timetables</a></li>
+            <li><a href="calendar.html">Academic Calendar</a></li>
+            <li><a href="admission-lists.html">Admission Lists</a></li>
+            <li><a href="policies.html">School Policies</a></li>
+            <li><a href="shop.html">School Shop</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>P.O. Box [XXX],<br>Nakaseke District, Uganda</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <span>[+256 XXX XXX XXX]</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span>[info@katikamusda.ac.ug]</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; <span id="copyrightYear">2025</span> Katikamu SDA Secondary School, Nakaseke. All rights reserved.</div>
+        <div>
+          <a href="policies.html">Policies</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FLOATING WHATSAPP
+       ========================================================= -->
+  <button class="whatsapp-bubble" aria-label="Chat with us on WhatsApp" id="whatsappBubble">
+    <i class="fa-brands fa-whatsapp"></i>
+  </button>
+  <div class="whatsapp-panel" id="whatsappPanel" role="dialog" aria-label="WhatsApp chat">
+    <div class="whatsapp-head">
+      <img src="assets/images/logo/logo.png" alt="Katikamu SDA SS">
+      <div class="whatsapp-head-text">
+        <strong>Katikamu SDA SS</strong>
+        <span>Typically replies within a few hours</span>
+      </div>
+      <button aria-label="Close chat" id="whatsappClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="whatsapp-body">
+      <div class="whatsapp-greeting">
+        Hello! 👋 How can we help you today?
+      </div>
+    </div>
+    <form class="whatsapp-input-row" id="whatsappForm">
+      <input type="text" placeholder="Type a message..." aria-label="Message" id="whatsappInput">
+      <button type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+  </div>
+
+  <!-- =========================================================
+       BACK TO TOP
+       ========================================================= -->
+  <button class="back-to-top" aria-label="Back to top" id="backToTop">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/whatsapp.js"></script>
+  <script src="assets/js/catalogue.js"></script>
+
+</body>
+</html>

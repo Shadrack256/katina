@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply Now — Katikamu SDA Secondary School</title>
+  <meta name="description" content="Apply online to Katikamu SDA Secondary School, Nakaseke — the full application form for Senior 1, Senior 5 and transfer students.">
+  <meta name="theme-color" content="#1B2A5B">
+
+  <meta property="og:title" content="Apply Now — Katikamu SDA SS">
+  <meta property="og:description" content="Start your application — takes about 10 minutes.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/og/og-apply.jpg">
+
+  <link rel="icon" type="image/png" href="assets/images/logo/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Page-only: form container + radios + section headings -->
+  <style>
+    .apply-form-card {
+      background: #fff;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--kat-gray-200);
+      padding: var(--space-5);
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 576px) {
+      .apply-form-card { padding: var(--space-4); }
+    }
+
+    .form-section { margin-bottom: var(--space-5); }
+    .form-section:last-of-type { margin-bottom: var(--space-3); }
+
+    .form-section-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--kat-navy);
+      margin: 0 0 var(--space-3);
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--kat-gray-100);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .form-section-title .fs-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--kat-navy);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .form-hint {
+      font-size: 0.82rem;
+      color: var(--kat-gray-500);
+      margin-top: 4px;
+      display: block;
+    }
+    .form-hint.required-note { color: var(--kat-maroon); font-weight: 600; }
+
+    /* Radio + checkbox option tiles */
+    .radio-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border: 1px solid var(--kat-gray-200);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 500;
+      background: #fff;
+      transition: all 0.2s ease;
+      flex: 1 1 auto;
+      min-width: 180px;
+    }
+    .radio-option:hover { border-color: var(--kat-navy); }
+    .radio-option input[type="radio"],
+    .radio-option input[type="checkbox"] {
+      margin: 0;
+      accent-color: var(--kat-navy);
+      flex-shrink: 0;
+    }
+    .radio-option:has(input:checked) {
+      border-color: var(--kat-navy);
+      background: var(--kat-gray-100);
+      font-weight: 700;
+      color: var(--kat-navy);
+    }
+    .radio-option .ro-label { line-height: 1.3; }
+    .radio-option .ro-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--kat-gray-500);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    /* Checkbox checklist (for documents) */
+    .checkbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .checkbox-list .radio-option {
+      min-width: 0;
+      flex: 0 0 auto;
+      width: 100%;
+    }
+
+    /* Invalid field highlighting */
+    .form-control.is-invalid {
+      border-color: #b3261e;
+      background: #fdecea;
+    }
+
+    /* Submit row */
+    .form-submit-row {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: var(--space-4);
+      padding-top: var(--space-4);
+      border-top: 2px solid var(--kat-gray-100);
+      flex-wrap: wrap;
+    }
+    .form-submit-row .btn { min-width: 160px; }
+    .form-submit-row .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--kat-gray-200);
+      color: var(--kat-gray-500);
+    }
+    .form-submit-row .btn-ghost:hover {
+      background: var(--kat-gray-100);
+      color: var(--kat-gray-900);
+      border-color: var(--kat-gray-300);
+    }
+    @media (max-width: 576px) {
+      .form-submit-row { flex-direction: column-reverse; }
+      .form-submit-row .btn { width: 100%; min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       HEADER
+       ========================================================= -->
+  <header class="kat-header">
+
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div class="social-icons-top">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <div class="topbar-links">
+          <a href="apply.html"><i class="fa-solid fa-graduation-cap"></i> Apply Now</a>
+          <a href="portal.html"><i class="fa-solid fa-right-to-bracket"></i> Student Portal</a>
+          <a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="infobar">
+      <div class="container infobar-inner">
+        <a href="index.html" class="kat-logo">
+          <img src="assets/images/logo/logo.png" alt="Katikamu SDA Secondary School crest" class="kat-logo-img">
+          <span class="kat-logo-text">
+            <span class="name">Katikamu SDA SS</span>
+            <span class="tagline">Nakaseke · Fear God And Strive</span>
+          </span>
+        </a>
+        <div class="infobar-contact">
+          <div class="infobar-item">
+            <span class="icon-circle-mini"><i class="fa-solid fa-phone"></i></span>
+            <span>
+              <span class="label">Call Us</span>
+              <span class="value">[+256 XXX XXX XXX]</span>
+            </span>
+          </div>
+          <div class="infobar-item">
+            <span class="icon-circle-mini"><i class="fa-solid fa-envelope"></i></span>
+            <span>
+              <span class="label">Email</span>
+              <span class="value">[info@katikamusda.ac.ug]</span>
+            </span>
+          </div>
+          <div class="infobar-item">
+            <span class="icon-circle-mini"><i class="fa-solid fa-location-dot"></i></span>
+            <span>
+              <span class="label">Location</span>
+              <span class="value">Nakaseke District, Uganda</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-navbar" aria-label="Main navigation">
+      <div class="navbar-inner">
+
+        <a href="index.html" class="kat-logo navbar-logo">
+          <img src="assets/images/logo/logo.png" alt="Katikamu SDA SS" class="kat-logo-img">
+          <span class="kat-logo-text">
+            <span class="name">Katikamu SDA SS</span>
+            <span class="tagline">Fear God And Strive</span>
+          </span>
+        </a>
+
+        <div class="kat-nav">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li>
+              <a href="about.html">About <i class="fa-solid fa-chevron-down chev"></i></a>
+              <div class="dropdown-panel">
+                <a href="about.html">Our School</a>
+                <a href="history.html">History &amp; Milestones</a>
+                <a href="mission-vision.html">Mission, Vision &amp; Values</a>
+                <a href="anthem.html">School Anthem</a>
+                <a href="governance.html">Governance</a>
+                <a href="staff.html">Staff Directory</a>
+              </div>
+            </li>
+            <li>
+              <a href="academics.html">Academics <i class="fa-solid fa-chevron-down chev"></i></a>
+              <div class="dropdown-panel">
+                <a href="academics.html">Overview</a>
+                <a href="subjects.html">Subjects</a>
+                <a href="departments.html">Departments</a>
+                <a href="timetable.html">Timetables</a>
+                <a href="calendar.html">Academic Calendar</a>
+              </div>
+            </li>
+            <li class="active">
+              <a href="admissions.html">Admissions <i class="fa-solid fa-chevron-down chev"></i></a>
+              <div class="dropdown-panel">
+                <a href="admissions.html">Overview</a>
+                <a href="requirements.html">Requirements</a>
+                <a href="fees.html">Fee Structure</a>
+                <a href="apply.html">Apply Now</a>
+                <a href="admission-lists.html">Admission Lists</a>
+                <a href="faq.html">FAQ</a>
+              </div>
+            </li>
+            <li>
+              <a href="student-life.html">Student Life <i class="fa-solid fa-chevron-down chev"></i></a>
+              <div class="dropdown-panel">
+                <a href="student-life.html">Overview</a>
+                <a href="clubs.html">Clubs &amp; Societies</a>
+                <a href="sports.html">Sports</a>
+              </div>
+            </li>
+            <li>
+              <a href="news.html">News &amp; Events <i class="fa-solid fa-chevron-down chev"></i></a>
+              <div class="dropdown-panel">
+                <a href="news.html">Latest News</a>
+                <a href="events.html">Upcoming Events</a>
+                <a href="gallery.html">Photo Gallery</a>
+              </div>
+            </li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="navbar-right">
+          <form class="nav-search" role="search" onsubmit="return false;">
+            <input type="search" placeholder="Search..." aria-label="Search">
+            <button type="submit" aria-label="Submit search"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </form>
+          <button class="hamburger-btn" aria-label="Open menu" id="hamburgerBtn">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+      </div>
+    </nav>
+
+  </header>
+
+  <!-- =========================================================
+       MOBILE SIDEBAR
+       ========================================================= -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <aside class="mobile-sidebar" id="mobileSidebar" aria-label="Mobile navigation">
+    <div class="mobile-sidebar-head">
+      <a href="index.html" class="kat-logo">
+        <img src="assets/images/logo/logo.png" alt="Katikamu SDA SS">
+      </a>
+      <button class="close-btn" aria-label="Close menu" id="mobileClose">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="mobile-sidebar-body">
+      <a href="index.html">Home</a>
+
+      <div class="section-label">About</div>
+      <a href="about.html">Our School</a>
+      <a href="history.html" class="sub">History &amp; Milestones</a>
+      <a href="mission-vision.html" class="sub">Mission, Vision &amp; Values</a>
+      <a href="anthem.html" class="sub">School Anthem</a>
+      <a href="governance.html" class="sub">Governance</a>
+      <a href="staff.html" class="sub">Staff Directory</a>
+
+      <div class="section-label">Academics</div>
+      <a href="academics.html">Academics Overview</a>
+      <a href="subjects.html" class="sub">Subjects</a>
+      <a href="departments.html" class="sub">Departments</a>
+      <a href="timetable.html" class="sub">Timetables</a>
+      <a href="calendar.html" class="sub">Academic Calendar</a>
+
+      <div class="section-label">Admissions</div>
+      <a href="admissions.html">Admissions Overview</a>
+      <a href="requirements.html" class="sub">Requirements</a>
+      <a href="fees.html" class="sub">Fee Structure</a>
+      <a href="apply.html" class="sub active">Apply Now</a>
+      <a href="admission-lists.html" class="sub">Admission Lists</a>
+      <a href="faq.html" class="sub">FAQ</a>
+
+      <div class="section-label">Student Life</div>
+      <a href="student-life.html">Student Life</a>
+      <a href="clubs.html" class="sub">Clubs &amp; Societies</a>
+      <a href="sports.html" class="sub">Sports</a>
+
+      <div class="section-label">News &amp; Events</div>
+      <a href="news.html">Latest News</a>
+      <a href="events.html">Upcoming Events</a>
+      <a href="gallery.html">Photo Gallery</a>
+
+      <div class="section-label">More</div>
+      <a href="policies.html">School Policies</a>
+      <a href="shop.html">School Shop</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="mobile-sidebar-foot">
+      <a href="apply.html" class="btn btn-accent">Apply Now</a>
+      <a href="contact.html" class="btn btn-outline-navy">Contact</a>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       MAIN
+       ========================================================= -->
+  <main>
+
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
+    <section class="hero hero-sm"
+             style="background-image: url('assets/images/hero/hero-about.jpg');"
+             aria-labelledby="applyHeroHeading">
+      <div class="hero-inner container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> &nbsp;/&nbsp;
+          <a href="admissions.html">Admissions</a> &nbsp;/&nbsp;
+          <span>Apply Now</span>
+        </nav>
+        <span class="hero-badge">Apply Online</span>
+        <h1 id="applyHeroHeading">Start Your Application</h1>
+        <p class="lead">Complete the form below to apply to Katikamu SDA Secondary School — it takes about 10 minutes.</p>
+      </div>
+
+      <div class="wave-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+          <path d="M0,80 C240,140 480,140 720,80 C960,20 1200,20 1440,80 L1440,140 L0,140 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         BEFORE YOU BEGIN — checklist
+         ===================================================== -->
+    <section class="bg-offwhite" aria-labelledby="beforeHeading">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Before You Begin</span>
+          <h2 id="beforeHeading">Have These Ready</h2>
+          <p>Gather these details before you start — it will make the form much quicker to complete.</p>
+        </div>
+
+        <div class="objectives-list">
+
+          <div class="objective-item">
+            <div class="obj-check"><i class="fa-solid fa-check"></i></div>
+            <p>Student's personal details — full name, date of birth, gender, district.</p>
+          </div>
+
+          <div class="objective-item">
+            <div class="obj-check"><i class="fa-solid fa-check"></i></div>
+            <p>PLE result slip (Senior 1 entry) or UCE result slip (Senior 5 entry) — have it nearby.</p>
+          </div>
+
+          <div class="objective-item">
+            <div class="obj-check"><i class="fa-solid fa-check"></i></div>
+            <p>Previous school name, address and year completed.</p>
+          </div>
+
+          <div class="objective-item">
+            <div class="obj-check"><i class="fa-solid fa-check"></i></div>
+            <p>Parent/guardian contact details — phone, email, physical address.</p>
+          </div>
+
+          <div class="objective-item">
+            <div class="obj-check"><i class="fa-solid fa-check"></i></div>
+            <p>Emergency contact details — someone other than the parent/guardian.</p>
+          </div>
+
+          <div class="objective-item">
+            <div class="obj-check"><i class="fa-solid fa-check"></i></div>
+            <p>A valid email address for confirmation.</p>
+          </div>
+
+        </div>
+
+        <div class="text-center" style="margin-top: var(--space-4);">
+          <p style="font-size:0.92rem; color:var(--kat-gray-500);">
+            <i class="fa-solid fa-circle-info"></i>
+            Need to check what's required first? See
+            <a href="requirements.html">Entry Requirements</a> and <a href="fees.html">Fee Structure</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         APPLICATION FORM
+         ===================================================== -->
+    <section aria-labelledby="formHeading">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Application Form</span>
+          <h2 id="formHeading">Apply to Katikamu SDA SS</h2>
+          <p>Fields marked <span style="color:var(--kat-maroon); font-weight:700;">*</span> are required.</p>
+        </div>
+
+        <div class="apply-form-card">
+          <form id="applyForm" novalidate>
+
+            <!-- ============================================
+                 SECTION 1 — STUDENT PERSONAL DETAILS
+                 ============================================ -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <span class="fs-num">1</span> Student Personal Details
+              </h3>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="firstName">First Name <span class="required-note">*</span></label>
+                  <input type="text" id="firstName" name="firstName" class="form-control" required
+                         autocomplete="given-name">
+                </div>
+                <div class="form-group">
+                  <label for="lastName">Last Name <span class="required-note">*</span></label>
+                  <input type="text" id="lastName" name="lastName" class="form-control" required
+                         autocomplete="family-name">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="dob">Date of Birth <span class="required-note">*</span></label>
+                  <input type="date" id="dob" name="dob" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="gender">Gender <span class="required-note">*</span></label>
+                  <select id="gender" name="gender" class="form-control" required>
+                    <option value="">Select…</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="nationality">Nationality <span class="required-note">*</span></label>
+                  <input type="text" id="nationality" name="nationality" class="form-control" required
+                         value="Ugandan">
+                </div>
+                <div class="form-group">
+                  <label for="district">District <span class="required-note">*</span></label>
+                  <input type="text" id="district" name="district" class="form-control" required
+                         placeholder="e.g. Nakaseke">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="nin">National ID / Birth Certificate Number</label>
+                <input type="text" id="nin" name="nin" class="form-control"
+                       placeholder="If available">
+                <span class="form-hint">Optional — helps us verify your identity faster.</span>
+              </div>
+            </div>
+
+            <!-- ============================================
+                 SECTION 2 — ENTRY DETAILS
+                 ============================================ -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <span class="fs-num">2</span> Entry Details
+              </h3>
+
+              <div class="form-group">
+                <label>Entry Level <span class="required-note">*</span></label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="entryLevel" value="senior-1" required>
+                    <span class="ro-label">Senior 1
+                      <span class="ro-sub">O-Level entry (after PLE)</span>
+                    </span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="entryLevel" value="senior-5">
+                    <span class="ro-label">Senior 5
+                      <span class="ro-sub">A-Level entry (after UCE)</span>
+                    </span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="entryLevel" value="transfer">
+                    <span class="ro-label">Transfer
+                      <span class="ro-sub">Into another class</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Show only if transfer -->
+              <div data-show-if="transfer">
+                <div class="form-group">
+                  <label for="transferClass">Class You Are Applying For <span class="required-note">*</span></label>
+                  <select id="transferClass" name="transferClass" class="form-control">
+                    <option value="">Select…</option>
+                    <option value="senior-2">Senior 2</option>
+                    <option value="senior-3">Senior 3</option>
+                    <option value="senior-4">Senior 4</option>
+                    <option value="senior-6">Senior 6</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Residence <span class="required-note">*</span></label>
+                <div class="radio-group">
+                  <label class="radio-option">
+                    <input type="radio" name="residence" value="day" required>
+                    <span class="ro-label">Day
+                      <span class="ro-sub">Travel from home each day</span>
+                    </span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="residence" value="boarding">
+                    <span class="ro-label">Boarding
+                      <span class="ro-sub">Live at school</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Show only if senior-5 (A-Level) — stream choice -->
+              <div data-show-if="senior-5">
+                <div class="form-group">
+                  <label for="stream">Preferred Stream <span class="required-note">*</span></label>
+                  <select id="stream" name="stream" class="form-control">
+                    <option value="">Select…</option>
+                    <option value="sciences">Sciences (PCM / PCB / BCM)</option>
+                    <option value="arts">Arts / Humanities (HEG / HEL / etc.)</option>
+                    <option value="undecided">I'm not sure yet — please advise</option>
+                  </select>
+                  <span class="form-hint">Final subject combinations will be discussed during the interview.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============================================
+                 SECTION 3 — ACADEMIC HISTORY
+                 ============================================ -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <span class="fs-num">3</span> Academic History
+              </h3>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="previousSchool">Previous School <span class="required-note">*</span></label>
+                  <input type="text" id="previousSchool" name="previousSchool" class="form-control" required
+                         placeholder="Name of the school you attended">
+                </div>
+                <div class="form-group">
+                  <label for="yearCompleted">Year Completed <span class="required-note">*</span></label>
+                  <input type="number" id="yearCompleted" name="yearCompleted" class="form-control" required
+                         min="1990" max="2100" placeholder="e.g. 2025">
+                </div>
+              </div>
+
+              <!-- PLE — Senior 1 entry -->
+              <div data-show-if="senior-1">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="pleIndex">PLE Index Number <span class="required-note">*</span></label>
+                    <input type="text" id="pleIndex" name="pleIndex" class="form-control"
+                           placeholder="e.g. 12345678">
+                  </div>
+                  <div class="form-group">
+                    <label for="pleYear">PLE Year <span class="required-note">*</span></label>
+                    <input type="number" id="pleYear" name="pleYear" class="form-control"
+                           min="1990" max="2100" placeholder="e.g. 2025">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="pleAggregate">PLE Aggregate / Grade <span class="required-note">*</span></label>
+                  <input type="text" id="pleAggregate" name="pleAggregate" class="form-control"
+                         placeholder="e.g. Aggregate 12, Division 1">
+                </div>
+              </div>
+
+              <!-- UCE — Senior 5 entry -->
+              <div data-show-if="senior-5">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="uceIndex">UCE Index Number <span class="required-note">*</span></label>
+                    <input type="text" id="uceIndex" name="uceIndex" class="form-control"
+                           placeholder="e.g. U1234/567">
+                  </div>
+                  <div class="form-group">
+                    <label for="uceYear">UCE Year <span class="required-note">*</span></label>
+                    <input type="number" id="uceYear" name="uceYear" class="form-control"
+                           min="1990" max="2100" placeholder="e.g. 2025">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="uceGrade">UCE Grade / Points <span class="required-note">*</span></label>
+                    <input type="text" id="uceGrade" name="uceGrade" class="form-control"
+                           placeholder="e.g. 3 in 6 points, Grade A">
+                  </div>
+                  <div class="form-group">
+                    <label for="uceSubjects">Best Subjects (UCE)</label>
+                    <input type="text" id="uceSubjects" name="uceSubjects" class="form-control"
+                           placeholder="e.g. Math, Physics, Chem">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Transfer — previous class results -->
+              <div data-show-if="transfer">
+                <div class="form-group">
+                  <label for="transferResults">Results From Your Current Class <span class="required-note">*</span></label>
+                  <input type="text" id="transferResults" name="transferResults" class="form-control"
+                         placeholder="e.g. Average 75%, or Pass slip details">
+                  <span class="form-hint">Provide your latest report card summary or pass slip details.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ============================================
+                 SECTION 4 — PARENT / GUARDIAN DETAILS
+                 ============================================ -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <span class="fs-num">4</span> Parent / Guardian Details
+              </h3>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="parentName">Full Name <span class="required-note">*</span></label>
+                  <input type="text" id="parentName" name="parentName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="relationship">Relationship to Student <span class="required-note">*</span></label>
+                  <select id="relationship" name="relationship" class="form-control" required>
+                    <option value="">Select…</option>
+                    <option value="mother">Mother</option>
+                    <option value="father">Father</option>
+                    <option value="guardian">Guardian</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="parentPhone">Phone Number <span class="required-note">*</span></label>
+                  <input type="tel" id="parentPhone" name="parentPhone" class="form-control" required
+                         placeholder="+256 7XX XXX XXX" autocomplete="tel">
+                </div>
+                <div class="form-group">
+                  <label for="parentPhone2">Alternative Phone</label>
+                  <input type="tel" id="parentPhone2" name="parentPhone2" class="form-control"
+                         placeholder="+256 7XX XXX XXX">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="parentEmail">Email Address <span class="required-note">*</span></label>
+                <input type="email" id="parentEmail" name="parentEmail" class="form-control" required
+                       placeholder="name@example.com" autocomplete="email">
+                <span class="form-hint">We will send your application confirmation here.</span>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="parentOccupation">Occupation</label>
+                  <input type="text" id="parentOccupation" name="parentOccupation" class="form-control">
+                </div>
+                <div class="form-group">
+                  <label for="parentAddress">Physical Address <span class="required-note">*</span></label>
+                  <input type="text" id="parentAddress" name="parentAddress" class="form-control" required
+                         placeholder="Village, Sub-county, District">
+                </div>
+              </div>
+            </div>
+
+            <!-- ============================================
+                 SECTION 5 — EMERGENCY CONTACT
+                 ============================================ -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <span class="fs-num">5</span> Emergency Contact
+              </h3>
+
+              <p style="font-size:0.88rem; color:var(--kat-gray-500); margin-bottom: var(--space-3);">
+                Someone other than the parent/guardian — we will contact them only in an emergency.
+              </p>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="emergencyName">Full Name <span class="required-note">*</span></label>
+                  <input type="text" id="emergencyName" name="emergencyName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="emergencyRelation">Relationship <span class="required-note">*</span></label>
+                  <input type="text" id="emergencyRelation" name="emergencyRelation" class="form-control" required
+                         placeholder="e.g. Uncle, Aunt, Family Friend">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="emergencyPhone">Phone Number <span class="required-note">*</span></label>
+                <input type="tel" id="emergencyPhone" name="emergencyPhone" class="form-control" required
+                       placeholder="+256 7XX XXX XXX">
+              </div>
+            </div>
+
+            <!-- ============================================
+                 SECTION 6 — DOCUMENTS
+                 ============================================ -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <span class="fs-num">6</span> Documents Checklist
+              </h3>
+
+              <p style="font-size:0.88rem; color:var(--kat-gray-500); margin-bottom: var(--space-3);">
+                Tick every document you have ready. You will bring these to the school office to complete your registration.
+              </p>
+
+              <div class="checkbox-list">
+                <label class="radio-option">
+                  <input type="checkbox" name="docs" value="birth-cert" required>
+                  <span class="ro-label">Copy of the student's birth certificate</span>
+                </label>
+                <label class="radio-option">
+                  <input type="checkbox" name="docs" value="result-slip">
+                  <span class="ro-label">Copy of PLE or UCE result slip <span class="ro-sub">(for the relevant entry point)</span></span>
+                </label>
+                <label class="radio-option">
+                  <input type="checkbox" name="docs" value="photos">
+                  <span class="ro-label">Two passport-sized photographs</span>
+                </label>
+                <label class="radio-option">
+                  <input type="checkbox" name="docs" value="id">
+                  <span class="ro-label">Copy of student ID (if available) or parent/guardian ID</span>
+                </label>
+                <label class="radio-option">
+                  <input type="checkbox" name="docs" value="medical">
+                  <span class="ro-label">Filled medical form or proof of medical insurance</span>
+                </label>
+                <label class="radio-option">
+                  <input type="checkbox" name="docs" value="recommendation">
+                  <span class="ro-label">Recommendation letter from previous school <span class="ro-sub">(transfer students only)</span></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- ============================================
+                 SECTION 7 — DECLARATION + SUBMIT
+                 ============================================ -->
+            <div class="form-section">
+              <h3 class="form-section-title">
+                <span class="fs-num">7</span> Declaration
+              </h3>
+
+              <label class="radio-option" style="width:100%; align-items:flex-start;">
+                <input type="checkbox" name="declaration" required>
+                <span class="ro-label">
+                  I confirm that the information I have provided is accurate and complete. I understand that any false
+                  information may result in the cancellation of my application. I agree to abide by the rules and
+                  regulations of Katikamu SDA Secondary School.
+                </span>
+              </label>
+            </div>
+
+            <!-- Success / error message -->
+            <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+
+            <!-- Submit row -->
+            <div class="form-submit-row">
+              <button type="button" class="btn btn-ghost" id="applyReset">
+                <i class="fa-solid fa-rotate-left"></i> Clear Form
+              </button>
+              <button type="submit" class="btn btn-accent" id="applySubmit">
+                <i class="fa-solid fa-paper-plane"></i> Submit Application
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         WHAT HAPPENS NEXT — numbered-list
+         ===================================================== -->
+    <section class="bg-offwhite" aria-labelledby="nextHeading">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">What Happens Next</span>
+          <h2 id="nextHeading">After You Submit</h2>
+          <p>Here's what you can expect from us.</p>
+        </div>
+
+        <ol class="numbered-list">
+
+          <li>
+            <div class="num-badge">1</div>
+            <div>
+              <strong>Confirmation Email</strong>
+              <span>You will receive an email confirming we received your application — within a few minutes.</span>
+            </div>
+          </li>
+
+          <li>
+            <div class="num-badge">2</div>
+            <div>
+              <strong>Application Review</strong>
+              <span>Our admissions team reviews your application. This typically takes [X] working days.</span>
+            </div>
+          </li>
+
+          <li>
+            <div class="num-badge">3</div>
+            <div>
+              <strong>Interview / Assessment</strong>
+              <span>Some applicants will be invited for a brief interview or placement assessment. We will contact you to arrange this.</span>
+            </div>
+          </li>
+
+          <li>
+            <div class="num-badge">4</div>
+            <div>
+              <strong>Admission Decision</strong>
+              <span>If successful, you will receive an admission letter. Check the <a href="admission-lists.html">admission lists</a> for announcements.</span>
+            </div>
+          </li>
+
+          <li>
+            <div class="num-badge">5</div>
+            <div>
+              <strong>Registration</strong>
+              <span>Bring your documents, pay the required fees, and complete registration. Your child is now part of the Katikamu family!</span>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         INFO BANNER — need help?
+         ===================================================== -->
+    <section class="info-banner" aria-labelledby="applyHelpHeading">
+      <div class="container">
+        <div class="icon-badge"><i class="fa-solid fa-circle-question"></i></div>
+        <h3 id="applyHelpHeading">Need Help With Your Application?</h3>
+        <p>Contact the school office — we are happy to guide you through the process.</p>
+        <div class="ctas">
+          <a href="contact.html" class="btn btn-gold">Contact Us</a>
+          <a href="faq.html" class="btn btn-outline">View FAQ</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="kat-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <div class="logo-row">
+            <img src="assets/images/logo/logo.png" alt="Katikamu SDA Secondary School">
+            <div>
+              <div style="color:#fff;font-weight:800;font-size:1rem;">Katikamu SDA SS</div>
+              <div style="font-size:0.72rem;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.06em;">Nakaseke, Uganda</div>
+            </div>
+          </div>
+          <p class="motto">Fear God And Strive</p>
+          <p>A Seventh-day Adventist secondary school dedicated to academic excellence, Christian character and service to community.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="academics.html">Academics</a></li>
+            <li><a href="admissions.html">Admissions</a></li>
+            <li><a href="student-life.html">Student Life</a></li>
+            <li><a href="news.html">News &amp; Events</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="fees.html">Fee Structure</a></li>
+            <li><a href="timetable.html">Timetables</a></li>
+            <li><a href="calendar.html">Academic Calendar</a></li>
+            <li><a href="admission-lists.html">Admission Lists</a></li>
+            <li><a href="policies.html">School Policies</a></li>
+            <li><a href="shop.html">School Shop</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>P.O. Box [XXX],<br>Nakaseke District, Uganda</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <span>[+256 XXX XXX XXX]</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span>[info@katikamusda.ac.ug]</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; <span id="copyrightYear">2025</span> Katikamu SDA Secondary School, Nakaseke. All rights reserved.</div>
+        <div>
+          <a href="policies.html">Policies</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FLOATING WHATSAPP
+       ========================================================= -->
+  <button class="whatsapp-bubble" aria-label="Chat with us on WhatsApp" id="whatsappBubble">
+    <i class="fa-brands fa-whatsapp"></i>
+  </button>
+  <div class="whatsapp-panel" id="whatsappPanel" role="dialog" aria-label="WhatsApp chat">
+    <div class="whatsapp-head">
+      <img src="assets/images/logo/logo.png" alt="Katikamu SDA SS">
+      <div class="whatsapp-head-text">
+        <strong>Katikamu SDA SS</strong>
+        <span>Typically replies within a few hours</span>
+      </div>
+      <button aria-label="Close chat" id="whatsappClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="whatsapp-body">
+      <div class="whatsapp-greeting">
+        Hello! 👋 How can we help you today?
+      </div>
+    </div>
+    <form class="whatsapp-input-row" id="whatsappForm">
+      <input type="text" placeholder="Type a message..." aria-label="Message" id="whatsappInput">
+      <button type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+  </div>
+
+  <!-- =========================================================
+       BACK TO TOP
+       ========================================================= -->
+  <button class="back-to-top" aria-label="Back to top" id="backToTop">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/whatsapp.js"></script>
+  <script src="assets/js/forms.js"></script>
+
+</body>
+</html>

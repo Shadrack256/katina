@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timetables — Katikamu SDA Secondary School</title>
+  <meta name="description" content="Lesson and examination timetables for Katikamu SDA Secondary School — filter by level and term, download current timetables.">
+  <meta name="theme-color" content="#1B2A5B">
+
+  <meta property="og:title" content="Timetables — Katikamu SDA SS">
+  <meta property="og:description" content="Lesson &amp; exam timetables for every class.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/og/og-timetable.jpg">
+
+  <link rel="icon" type="image/png" href="assets/images/logo/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       HEADER
+       ========================================================= -->
+  <header class="kat-header">
+
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div class="social-icons-top">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <div class="topbar-links">
+          <a href="apply.html"><i class="fa-solid fa-graduation-cap"></i> Apply Now</a>
+          <a href="portal.html"><i class="fa-solid fa-right-to-bracket"></i> Student Portal</a>
+          <a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="infobar">
+      <div class="container infobar-inner">
+        <a href="index.html" class="kat-logo">
+          <img src="assets/images/logo/logo.png" alt="Katikamu SDA Secondary School crest" class="kat-logo-img">
+          <span class="kat-logo-text">
+            <span class="name">Katikamu SDA SS</span>
+            <span class="tagline">Nakaseke · Fear God And Strive</span>
+          </span>
+        </a>
+        <div class="infobar-contact">
+          <div class="infobar-item">
+            <span class="icon-circle-mini"><i class="fa-solid fa-phone"></i></span>
+            <span>
+              <span class="label">Call Us</span>
+              <span class="value">[+256 XXX XXX XXX]</span>
+            </span>
+          </div>
+          <div class="infobar-item">
+            <span class="icon-circle-mini"><i class="fa-solid fa-envelope"></i></span>
+            <span>
+              <span class="label">Email</span>
+              <span class="value">[info@katikamusda.ac.ug]</span>
+            </span>
+          </div>
+          <div class="infobar-item">
+            <span class="icon-circle-mini"><i class="fa-solid fa-location-dot"></i></span>
+            <span>
+              <span class="label">Location</span>
+              <span class="value">Nakaseke District, Uganda</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-navbar" aria-label="Main navigation">
+      <div class="navbar-inner">
+
+        <a href="index.html" class="kat-logo navbar-logo">
+          <img src="assets/images/logo/logo.png" alt="Katikamu SDA SS" class="kat-logo-img">
+          <span class="kat-logo-text">
+            <span class="name">Katikamu SDA SS</span>
+            <span class="tagline">Fear God And Strive</span>
+          </span>
+        </a>
+
+        <div class="kat-nav">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li>
+              <a href="about.html">About <i class="fa-solid fa-chevron-down chev"></i></a>
+              <div class="dropdown-panel">
+                <a href="about.html">Our School</a>
+                <a href="history.html">History &amp; Milestones</a>
+                <a href="mission-vision.html">Mission, Vision &amp; Values</a>
+                <a href="anthem.html">School Anthem</a>
+                <a href="governance.html">Governance</a>
+                <a href="staff.html">Staff Directory</a>
+              </div>
+            </li>
+            <li class="active">
+              <a href="academics.html">Academics <i class="fa-solid fa-chevron-down chev"></i></a>
+              <div class="dropdown-panel">
+                <a href="academics.html">Overview</a>
+                <a href="subjects.html">Subjects</a>
+                <a href="departments.html">Departments</a>
+                <a href="timetable.html">Timetables</a>
+                <a href="calendar.html">Academic Calendar</a>
+              </div>
+            </li>
+            <li>
+              <a href="admissions.html">Admissions <i class="fa-solid fa-chevron-down chev"></i></a>
+              <div class="dropdown-panel">
+                <a href="admissions.html">Overview</a>
+                <a href="requirements.html">Requirements</a>
+                <a href="fees.html">Fee Structure</a>
+                <a href="apply.html">Apply Now</a>
+                <a href="admission-lists.html">Admission Lists</a>
+                <a href="faq.html">FAQ</a>
+              </div>
+            </li>
+            <li>
+              <a href="student-life.html">Student Life <i class="fa-solid fa-chevron-down chev"></i></a>
+              <div class="dropdown-panel">
+                <a href="student-life.html">Overview</a>
+                <a href="clubs.html">Clubs &amp; Societies</a>
+                <a href="sports.html">Sports</a>
+              </div>
+            </li>
+            <li>
+              <a href="news.html">News &amp; Events <i class="fa-solid fa-chevron-down chev"></i></a>
+              <div class="dropdown-panel">
+                <a href="news.html">Latest News</a>
+                <a href="events.html">Upcoming Events</a>
+                <a href="gallery.html">Photo Gallery</a>
+              </div>
+            </li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="navbar-right">
+          <form class="nav-search" role="search" onsubmit="return false;">
+            <input type="search" placeholder="Search..." aria-label="Search">
+            <button type="submit" aria-label="Submit search"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </form>
+          <button class="hamburger-btn" aria-label="Open menu" id="hamburgerBtn">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+      </div>
+    </nav>
+
+  </header>
+
+  <!-- =========================================================
+       MOBILE SIDEBAR
+       ========================================================= -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <aside class="mobile-sidebar" id="mobileSidebar" aria-label="Mobile navigation">
+    <div class="mobile-sidebar-head">
+      <a href="index.html" class="kat-logo">
+        <img src="assets/images/logo/logo.png" alt="Katikamu SDA SS">
+      </a>
+      <button class="close-btn" aria-label="Close menu" id="mobileClose">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="mobile-sidebar-body">
+      <a href="index.html">Home</a>
+
+      <div class="section-label">About</div>
+      <a href="about.html">Our School</a>
+      <a href="history.html" class="sub">History &amp; Milestones</a>
+      <a href="mission-vision.html" class="sub">Mission, Vision &amp; Values</a>
+      <a href="anthem.html" class="sub">School Anthem</a>
+      <a href="governance.html" class="sub">Governance</a>
+      <a href="staff.html" class="sub">Staff Directory</a>
+
+      <div class="section-label">Academics</div>
+      <a href="academics.html">Academics Overview</a>
+      <a href="subjects.html" class="sub">Subjects</a>
+      <a href="departments.html" class="sub">Departments</a>
+      <a href="timetable.html" class="sub active">Timetables</a>
+      <a href="calendar.html" class="sub">Academic Calendar</a>
+
+      <div class="section-label">Admissions</div>
+      <a href="admissions.html">Admissions Overview</a>
+      <a href="requirements.html" class="sub">Requirements</a>
+      <a href="fees.html" class="sub">Fee Structure</a>
+      <a href="apply.html" class="sub">Apply Now</a>
+      <a href="admission-lists.html" class="sub">Admission Lists</a>
+      <a href="faq.html" class="sub">FAQ</a>
+
+      <div class="section-label">Student Life</div>
+      <a href="student-life.html">Student Life</a>
+      <a href="clubs.html" class="sub">Clubs &amp; Societies</a>
+      <a href="sports.html" class="sub">Sports</a>
+
+      <div class="section-label">News &amp; Events</div>
+      <a href="news.html">Latest News</a>
+      <a href="events.html">Upcoming Events</a>
+      <a href="gallery.html">Photo Gallery</a>
+
+      <div class="section-label">More</div>
+      <a href="policies.html">School Policies</a>
+      <a href="shop.html">School Shop</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="mobile-sidebar-foot">
+      <a href="apply.html" class="btn btn-accent">Apply Now</a>
+      <a href="contact.html" class="btn btn-outline-navy">Contact</a>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       MAIN
+       ========================================================= -->
+  <main>
+
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
+    <section class="hero hero-sm"
+             style="background-image: url('assets/images/hero/hero-about.jpg');"
+             aria-labelledby="ttHeroHeading">
+      <div class="hero-inner container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> &nbsp;/&nbsp;
+          <a href="academics.html">Academics</a> &nbsp;/&nbsp;
+          <span>Timetables</span>
+        </nav>
+        <span class="hero-badge">Timetables</span>
+        <h1 id="ttHeroHeading">Lesson &amp; Exam Timetables</h1>
+        <p class="lead">Current timetables for every class and every term — filter, view and download.</p>
+      </div>
+
+      <div class="wave-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+          <path d="M0,80 C240,140 480,140 720,80 C960,20 1200,20 1440,80 L1440,140 L0,140 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TIMETABLES — filter bar + doc-list
+         ===================================================== -->
+    <section aria-labelledby="ttListHeading">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Download Timetables</span>
+          <h2 id="ttListHeading">All Timetables</h2>
+          <p>Select a level and term to narrow the list. Click <strong>Download</strong> to get a PDF copy.</p>
+        </div>
+
+        <!-- ============================================
+             FILTER BAR
+             ============================================ -->
+        <div class="doc-filter-bar">
+
+          <select data-filter="level" aria-label="Filter by level">
+            <option value="all">All Levels</option>
+            <option value="o-level">O-Level (SEN 1–4)</option>
+            <option value="a-level">A-Level (SEN 5–6)</option>
+            <option value="exam">Examination Timetables</option>
+          </select>
+
+          <select data-filter="term" aria-label="Filter by term">
+            <option value="all">All Terms</option>
+            <option value="term-1">Term 1</option>
+            <option value="term-2">Term 2</option>
+            <option value="term-3">Term 3</option>
+          </select>
+
+          <input type="search"
+                 class="search-input"
+                 data-search-input
+                 placeholder="Search by class or keyword..."
+                 aria-label="Search timetables">
+
+          <span data-result-count style="font-size:0.85rem; color:var(--kat-gray-500); font-weight:600; margin-left:auto;"></span>
+
+        </div>
+
+        <!-- ============================================
+             DOC LIST
+             ============================================ -->
+        <div class="doc-list">
+
+          <!-- SEN 1 TERM 1 -->
+          <div class="doc-item" data-level="o-level" data-term="term-1"
+               data-search="sen 1 senior 1 s1 term 1 2025 timetable lesson">
+            <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-info">
+              <h5>Senior 1 — Term 1 Timetable (2025)</h5>
+              <p>Weekly lesson timetable for Senior 1</p>
+              <div class="doc-date">Updated 28 Jan 2025</div>
+            </div>
+            <a href="assets/documents/timetables/sen-1-term-1-2025.pdf"
+               class="doc-download" download>
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+
+          <!-- SEN 2 TERM 1 -->
+          <div class="doc-item" data-level="o-level" data-term="term-1"
+               data-search="sen 2 senior 2 s2 term 1 2025 timetable lesson">
+            <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-info">
+              <h5>Senior 2 — Term 1 Timetable (2025)</h5>
+              <p>Weekly lesson timetable for Senior 2</p>
+              <div class="doc-date">Updated 28 Jan 2025</div>
+            </div>
+            <a href="assets/documents/timetables/sen-2-term-1-2025.pdf"
+               class="doc-download" download>
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+
+          <!-- SEN 3 TERM 1 -->
+          <div class="doc-item" data-level="o-level" data-term="term-1"
+               data-search="sen 3 senior 3 s3 term 1 2025 timetable lesson">
+            <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-info">
+              <h5>Senior 3 — Term 1 Timetable (2025)</h5>
+              <p>Weekly lesson timetable for Senior 3</p>
+              <div class="doc-date">Updated 28 Jan 2025</div>
+            </div>
+            <a href="assets/documents/timetables/sen-3-term-1-2025.pdf"
+               class="doc-download" download>
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+
+          <!-- SEN 4 TERM 1 -->
+          <div class="doc-item" data-level="o-level" data-term="term-1"
+               data-search="sen 4 senior 4 s4 term 1 2025 timetable lesson candidate">
+            <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-info">
+              <h5>Senior 4 — Term 1 Timetable (2025)</h5>
+              <p>Weekly lesson timetable for Senior 4 (candidate class)</p>
+              <div class="doc-date">Updated 28 Jan 2025</div>
+            </div>
+            <a href="assets/documents/timetables/sen-4-term-1-2025.pdf"
+               class="doc-download" download>
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+
+          <!-- SEN 5 TERM 1 -->
+          <div class="doc-item" data-level="a-level" data-term="term-1"
+               data-search="sen 5 senior 5 s5 term 1 2025 timetable lesson">
+            <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-info">
+              <h5>Senior 5 — Term 1 Timetable (2025)</h5>
+              <p>Weekly lesson timetable for Senior 5</p>
+              <div class="doc-date">Updated 28 Jan 2025</div>
+            </div>
+            <a href="assets/documents/timetables/sen-5-term-1-2025.pdf"
+               class="doc-download" download>
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+
+          <!-- SEN 6 TERM 1 -->
+          <div class="doc-item" data-level="a-level" data-term="term-1"
+               data-search="sen 6 senior 6 s6 term 1 2025 timetable lesson candidate">
+            <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-info">
+              <h5>Senior 6 — Term 1 Timetable (2025)</h5>
+              <p>Weekly lesson timetable for Senior 6 (candidate class)</p>
+              <div class="doc-date">Updated 28 Jan 2025</div>
+            </div>
+            <a href="assets/documents/timetables/sen-6-term-1-2025.pdf"
+               class="doc-download" download>
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+
+          <!-- SEN 1 TERM 2 -->
+          <div class="doc-item" data-level="o-level" data-term="term-2"
+               data-search="sen 1 senior 1 s1 term 2 2025 timetable lesson">
+            <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-info">
+              <h5>Senior 1 — Term 2 Timetable (2025)</h5>
+              <p>Weekly lesson timetable for Senior 1</p>
+              <div class="doc-date">Updated 12 May 2025</div>
+            </div>
+            <a href="assets/documents/timetables/sen-1-term-2-2025.pdf"
+               class="doc-download" download>
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+
+          <!-- SEN 2 TERM 2 -->
+          <div class="doc-item" data-level="o-level" data-term="term-2"
+               data-search="sen 2 senior 2 s2 term 2 2025 timetable lesson">
+            <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-info">
+              <h5>Senior 2 — Term 2 Timetable (2025)</h5>
+              <p>Weekly lesson timetable for Senior 2</p>
+              <div class="doc-date">Updated 12 May 2025</div>
+            </div>
+            <a href="assets/documents/timetables/sen-2-term-2-2025.pdf"
+               class="doc-download" download>
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+
+          <!-- SEN 3 TERM 2 -->
+          <div class="doc-item" data-level="o-level" data-term="term-2"
+               data-search="sen 3 senior 3 s3 term 2 2025 timetable lesson">
+            <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-info">
+              <h5>Senior 3 — Term 2 Timetable (2025)</h5>
+              <p>Weekly lesson timetable for Senior 3</p>
+              <div class="doc-date">Updated 12 May 2025</div>
+            </div>
+            <a href="assets/documents/timetables/sen-3-term-2-2025.pdf"
+               class="doc-download" download>
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+
+          <!-- SEN 4 TERM 2 -->
+          <div class="doc-item" data-level="o-level" data-term="term-2"
+               data-search="sen 4 senior 4 s4 term 2 2025 timetable lesson candidate">
+            <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-info">
+              <h5>Senior 4 — Term 2 Timetable (2025)</h5>
+              <p>Weekly lesson timetable for Senior 4 (candidate class)</p>
+              <div class="doc-date">Updated 12 May 2025</div>
+            </div>
+            <a href="assets/documents/timetables/sen-4-term-2-2025.pdf"
+               class="doc-download" download>
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+
+          <!-- SEN 5 TERM 2 -->
+          <div class="doc-item" data-level="a-level" data-term="term-2"
+               data-search="sen 5 senior 5 s5 term 2 2025 timetable lesson">
+            <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-info">
+              <h5>Senior 5 — Term 2 Timetable (2025)</h5>
+              <p>Weekly lesson timetable for Senior 5</p>
+              <div class="doc-date">Updated 12 May 2025</div>
+            </div>
+            <a href="assets/documents/timetables/sen-5-term-2-2025.pdf"
+               class="doc-download" download>
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+
+          <!-- SEN 6 TERM 2 -->
+          <div class="doc-item" data-level="a-level" data-term="term-2"
+               data-search="sen 6 senior 6 s6 term 2 2025 timetable lesson candidate">
+            <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-info">
+              <h5>Senior 6 — Term 2 Timetable (2025)</h5>
+              <p>Weekly lesson timetable for Senior 6 (candidate class)</p>
+              <div class="doc-date">Updated 12 May 2025</div>
+            </div>
+            <a href="assets/documents/timetables/sen-6-term-2-2025.pdf"
+               class="doc-download" download>
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+
+          <!-- SEN 3 TERM 3 -->
+          <div class="doc-item" data-level="o-level" data-term="term-3"
+               data-search="sen 3 senior 3 s3 term 3 2025 timetable lesson">
+            <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-info">
+              <h5>Senior 3 — Term 3 Timetable (2025)</h5>
+              <p>Weekly lesson timetable for Senior 3</p>
+              <div class="doc-date">Updated 10 Sep 2025</div>
+            </div>
+            <a href="assets/documents/timetables/sen-3-term-3-2025.pdf"
+               class="doc-download" download>
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+
+          <!-- SEN 4 TERM 3 -->
+          <div class="doc-item" data-level="o-level" data-term="term-3"
+               data-search="sen 4 senior 4 s4 term 3 2025 timetable lesson candidate uce">
+            <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-info">
+              <h5>Senior 4 — Term 3 Timetable (2025)</h5>
+              <p>Weekly lesson timetable for Senior 4 (UCE candidate class)</p>
+              <div class="doc-date">Updated 10 Sep 2025</div>
+            </div>
+            <a href="assets/documents/timetables/sen-4-term-3-2025.pdf"
+               class="doc-download" download>
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+
+          <!-- SEN 5 TERM 3 -->
+          <div class="doc-item" data-level="a-level" data-term="term-3"
+               data-search="sen 5 senior 5 s5 term 3 2025 timetable lesson">
+            <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-info">
+              <h5>Senior 5 — Term 3 Timetable (2025)</h5>
+              <p>Weekly lesson timetable for Senior 5</p>
+              <div class="doc-date">Updated 10 Sep 2025</div>
+            </div>
+            <a href="assets/documents/timetables/sen-5-term-3-2025.pdf"
+               class="doc-download" download>
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+
+          <!-- SEN 6 TERM 3 -->
+          <div class="doc-item" data-level="a-level" data-term="term-3"
+               data-search="sen 6 senior 6 s6 term 3 2025 timetable lesson candidate uace">
+            <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+            <div class="doc-info">
+              <h5>Senior 6 — Term 3 Timetable (2025)</h5>
+              <p>Weekly lesson timetable for Senior 6 (UACE candidate class)</p>
+              <div class="doc-date">Updated 10 Sep 2025</div>
+            </div>
+            <a href="assets/documents/timetables/sen-6-term-3-2025.pdf"
+               class="doc-download" download>
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+
+          <!-- EXAM: UCE MOCK -->
+          <div class="doc-item" data-level="exam" data-term="term-2"
+               data-search="uce mock exam senior 4 candidate 2025">
+            <div class="doc-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+            <div class="doc-info">
+              <h5>UCE Mock Examination Timetable</h5>
+              <p>Senior 4 mock exam schedule</p>
+              <div class="doc-date">Updated 2 Jul 2025</div>
+            </div>
+            <a href="assets/documents/timetables/uce-mock-2025.pdf"
+               class="doc-download" download>
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+
+          <!-- EXAM: UACE MOCK -->
+          <div class="doc-item" data-level="exam" data-term="term-2"
+               data-search="uace mock exam senior 6 candidate 2025">
+            <div class="doc-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+            <div class="doc-info">
+              <h5>UACE Mock Examination Timetable</h5>
+              <p>Senior 6 mock exam schedule</p>
+              <div class="doc-date">Updated 2 Jul 2025</div>
+            </div>
+            <a href="assets/documents/timetables/uace-mock-2025.pdf"
+               class="doc-download" download>
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+
+          <!-- EXAM: UCE FINAL -->
+          <div class="doc-item" data-level="exam" data-term="term-3"
+               data-search="uce final national exam uneb senior 4 candidate 2025">
+            <div class="doc-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+            <div class="doc-info">
+              <h5>UCE Final Examination Timetable</h5>
+              <p>UNEB national UCE exam schedule</p>
+              <div class="doc-date">Updated 15 Oct 2025</div>
+            </div>
+            <a href="assets/documents/timetables/uce-final-2025.pdf"
+               class="doc-download" download>
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+
+          <!-- EXAM: UACE FINAL -->
+          <div class="doc-item" data-level="exam" data-term="term-3"
+               data-search="uace final national exam uneb senior 6 candidate 2025">
+            <div class="doc-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+            <div class="doc-info">
+              <h5>UACE Final Examination Timetable</h5>
+              <p>UNEB national UACE exam schedule</p>
+              <div class="doc-date">Updated 15 Oct 2025</div>
+            </div>
+            <a href="assets/documents/timetables/uace-final-2025.pdf"
+               class="doc-download" download>
+              <i class="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+
+        </div><!-- /.doc-list -->
+
+        <!-- No results -->
+        <div data-no-results style="display:none; text-align:center; padding: var(--space-6) var(--space-4);">
+          <i class="fa-solid fa-calendar-xmark" style="font-size:2.4rem; color:var(--kat-gray-300); margin-bottom:var(--space-3);"></i>
+          <h3 style="color:var(--kat-gray-500);">No timetables match your filters</h3>
+          <p style="color:var(--kat-gray-300);">Try a different level, term or search term.</p>
+          <button type="button" class="btn btn-outline-navy btn-sm" data-no-results-clear>
+            <i class="fa-solid fa-rotate-left"></i> Clear Filters
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         INFO BANNER — need another timetable?
+         ===================================================== -->
+    <section class="info-banner" aria-labelledby="ttHelpHeading">
+      <div class="container">
+        <div class="icon-badge"><i class="fa-solid fa-circle-question"></i></div>
+        <h3 id="ttHelpHeading">Need a timetable you can't find?</h3>
+        <p>Contact the school office if you need an older timetable or one for a specific subject combination.</p>
+        <div class="ctas">
+          <a href="contact.html" class="btn btn-gold">Contact the Office</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CTA BANNER
+         ===================================================== -->
+    <section class="cta-banner" aria-labelledby="ctaHeading">
+      <div class="container">
+        <div class="icon-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+        <span class="eyebrow gold">Join Us</span>
+        <h2 id="ctaHeading">Ready to Start Your Journey?</h2>
+        <p>Applications are open. Come and be part of the Katikamu family.</p>
+        <div class="ctas">
+          <a href="apply.html" class="btn btn-gold">Apply Now</a>
+          <a href="academics.html" class="btn btn-outline">Academics Overview</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="kat-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <div class="logo-row">
+            <img src="assets/images/logo/logo.png" alt="Katikamu SDA Secondary School">
+            <div>
+              <div style="color:#fff;font-weight:800;font-size:1rem;">Katikamu SDA SS</div>
+              <div style="font-size:0.72rem;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.06em;">Nakaseke, Uganda</div>
+            </div>
+          </div>
+          <p class="motto">Fear God And Strive</p>
+          <p>A Seventh-day Adventist secondary school dedicated to academic excellence, Christian character and service to community.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="academics.html">Academics</a></li>
+            <li><a href="admissions.html">Admissions</a></li>
+            <li><a href="student-life.html">Student Life</a></li>
+            <li><a href="news.html">News &amp; Events</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="fees.html">Fee Structure</a></li>
+            <li><a href="timetable.html">Timetables</a></li>
+            <li><a href="calendar.html">Academic Calendar</a></li>
+            <li><a href="admission-lists.html">Admission Lists</a></li>
+            <li><a href="policies.html">School Policies</a></li>
+            <li><a href="shop.html">School Shop</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>P.O. Box [XXX],<br>Nakaseke District, Uganda</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <span>[+256 XXX XXX XXX]</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span>[info@katikamusda.ac.ug]</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; <span id="copyrightYear">2025</span> Katikamu SDA Secondary School, Nakaseke. All rights reserved.</div>
+        <div>
+          <a href="policies.html">Policies</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FLOATING WHATSAPP
+       ========================================================= -->
+  <button class="whatsapp-bubble" aria-label="Chat with us on WhatsApp" id="whatsappBubble">
+    <i class="fa-brands fa-whatsapp"></i>
+  </button>
+  <div class="whatsapp-panel" id="whatsappPanel" role="dialog" aria-label="WhatsApp chat">
+    <div class="whatsapp-head">
+      <img src="assets/images/logo/logo.png" alt="Katikamu SDA SS">
+      <div class="whatsapp-head-text">
+        <strong>Katikamu SDA SS</strong>
+        <span>Typically replies within a few hours</span>
+      </div>
+      <button aria-label="Close chat" id="whatsappClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="whatsapp-body">
+      <div class="whatsapp-greeting">
+        Hello! 👋 How can we help you today?
+      </div>
+    </div>
+    <form class="whatsapp-input-row" id="whatsappForm">
+      <input type="text" placeholder="Type a message..." aria-label="Message" id="whatsappInput">
+      <button type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+  </div>
+
+  <!-- =========================================================
+       BACK TO TOP
+       ========================================================= -->
+  <button class="back-to-top" aria-label="Back to top" id="backToTop">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/whatsapp.js"></script>
+  <script src="assets/js/doc-filter.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal — Katikamu SDA Secondary School</title>
+  <meta name="description" content="Student portal for Katikamu SDA Secondary School, Nakaseke — sign in to access your academic records, results, fees and more.">
+  <meta name="theme-color" content="#1B2A5B">
+
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="icon" type="image/png" href="assets/images/logo/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Page-scoped polish for the auth page -->
+  <style>
+    /* Form container — auth-panel already gives the padding/centering;
+       just add a comfortable max-width for the form itself */
+    .auth-form-wrap {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    /* Tighter padding on small screens (auth-panel default is 64px) */
+    @media (max-width: 576px) {
+      .auth-panel { padding: var(--space-5) var(--space-4); }
+    }
+
+    /* Extra right padding on password input so text doesn't run under the eye icon */
+    .password-field .form-control { padding-right: 48px; }
+
+    /* Full-width submit */
+    .auth-submit { width: 100%; padding: 14px 24px; font-size: 1rem; }
+
+    /* Remember me checkbox row */
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--kat-gray-700);
+      user-select: none;
+    }
+    .remember-me input[type="checkbox"] {
+      margin: 0;
+      accent-color: var(--kat-navy);
+      cursor: pointer;
+    }
+
+    /* Bottom note + back link */
+    .auth-foot {
+      text-align: center;
+      margin-top: var(--space-4);
+      font-size: 0.9rem;
+      color: var(--kat-gray-500);
+    }
+    .auth-foot p { margin: 0 0 8px; }
+    .auth-foot a { font-weight: 600; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--kat-gray-500);
+      margin-bottom: var(--space-4);
+    }
+    .back-link:hover { color: var(--kat-maroon); }
+
+    /* Auth-photo heading sizing (overrides default h2) */
+    .auth-photo-content h2 {
+      color: #fff;
+      font-size: 2rem;
+      margin-bottom: 12px;
+      max-width: 420px;
+    }
+    .auth-photo-content p {
+      color: rgba(255,255,255,0.85);
+      font-size: 1.02rem;
+      max-width: 400px;
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* Field error message (same as other forms) */
+    .field-error {
+      display: block;
+      color: #b3261e;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .form-control.is-invalid {
+      border-color: #b3261e;
+      background: #fdecea;
+    }
+
+    /* Subtle divider between form and footer links */
+    .auth-divider {
+      border: none;
+      border-top: 1px solid var(--kat-gray-200);
+      margin: var(--space-4) 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       SPLIT-SCREEN AUTH LAYOUT
+       ========================================================= -->
+  <main class="auth-layout">
+
+    <!-- =====================================================
+         LEFT PANEL — Form
+         ===================================================== -->
+    <section class="auth-panel" aria-labelledby="portalHeading">
+
+      <div class="auth-form-wrap">
+
+        <!-- Back to main site -->
+        <a href="index.html" class="back-link">
+          <i class="fa-solid fa-arrow-left"></i> Back to main site
+        </a>
+
+        <!-- Logo row -->
+        <a href="index.html" class="logo-row" style="text-decoration:none;">
+          <img src="assets/images/logo/logo.png" alt="Katikamu SDA Secondary School">
+          <span>
+            <span style="display:block; font-family:'Poppins',sans-serif; font-weight:800; font-size:1.05rem; color:var(--kat-navy); letter-spacing:0.01em;">
+              Katikamu SDA SS
+            </span>
+            <span style="display:block; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--kat-gray-300); margin-top:2px;">
+              Nakaseke · Fear God And Strive
+            </span>
+          </span>
+        </a>
+
+        <!-- Heading -->
+        <h1 id="portalHeading" style="font-size:1.9rem; margin-bottom:6px;">Student Portal</h1>
+        <p style="color:var(--kat-gray-500); margin-bottom: var(--space-5); font-size:1rem;">
+          Sign in to access your academic records, results, fee statements and more.
+        </p>
+
+        <!-- Form -->
+        <form id="portalForm" novalidate>
+
+          <!-- Student ID / Email -->
+          <div class="form-group">
+            <label for="portalId">Student ID or Email <span style="color:var(--kat-maroon); font-weight:700;">*</span></label>
+            <input type="text"
+                   id="portalId"
+                   name="studentId"
+                   class="form-control"
+                   placeholder="e.g. KAT/2026/0123 or you@example.com"
+                   autocomplete="username"
+                   required>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="portalPassword">Password <span style="color:var(--kat-maroon); font-weight:700;">*</span></label>
+            <div class="password-field">
+              <input type="password"
+                     id="portalPassword"
+                     name="password"
+                     class="form-control"
+                     placeholder="Enter your password"
+                     autocomplete="current-password"
+                     minlength="6"
+                     required>
+              <button type="button"
+                      class="toggle-pw"
+                      aria-label="Show password"
+                      title="Show password">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Remember me + Forgot password -->
+          <div class="auth-links">
+            <label class="remember-me">
+              <input type="checkbox" id="rememberMe" name="remember">
+              <span>Remember me</span>
+            </label>
+            <a href="contact.html">Forgot password?</a>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn btn-accent auth-submit" id="portalSubmit">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In
+          </button>
+
+          <!-- Feedback message -->
+          <div class="form-msg" id="portalMsg" role="status" aria-live="polite"></div>
+
+        </form>
+
+        <!-- Divider -->
+        <hr class="auth-divider">
+
+        <!-- Footer links -->
+        <div class="auth-foot">
+          <p>New to Katikamu SDA SS? <a href="apply.html">Apply Now</a></p>
+          <p>Need help signing in? <a href="contact.html">Contact the school office</a></p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =====================================================
+         RIGHT PANEL — Photo + welcome content
+         ===================================================== -->
+    <aside class="auth-photo"
+           style="background-image: url('assets/images/backgrounds/portal-photo.jpg');"
+           aria-hidden="true">
+      <div class="auth-photo-content">
+        <div class="icon-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+        <h2>Welcome Back to Katikamu</h2>
+        <p>Sign in to check your results, view your fee statement, download your report card and stay connected with your teachers.</p>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="assets/js/portal.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Shop — Katikamu SDA Secondary School</title>
+  <meta name="description" content="School shop at Katikamu SDA Secondary School, Nakaseke — uniforms, PE kit, books, stationery and boarding items.">
+  <meta name="theme-color" content="#1B2A5B">
+
+  <meta property="og:title" content="School Shop — Katikamu SDA SS">
+  <meta property="og:description" content="Uniforms, books and boarding items — order from the school shop.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/og/og-shop.jpg">
+
+  <link rel="icon" type="image/png" href="assets/images/logo/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Page-scoped styles for shop layout + cart button + cart modal -->
+  <style>
+    /* -------- Shop card layout -------- */
+    .shop-card.card { display: flex; flex-direction: column; }
+    .shop-card .body { display: flex; flex-direction: column; flex: 1; }
+    .shop-card .shop-name {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--kat-gray-900);
+      margin: 0 0 6px;
+    }
+    .shop-card .description {
+      flex: 1;
+      font-size: 0.88rem;
+      color: var(--kat-gray-500);
+      margin: 0 0 12px;
+      line-height: 1.45;
+    }
+    .shop-card .shop-price { margin-bottom: 12px; }
+    .shop-card .qty-stepper { align-self: flex-start; }
+    .shop-card.in-cart {
+      box-shadow: 0 0 0 2px var(--kat-gold), var(--shadow-sm);
+    }
+    .qty-stepper button:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .qty-stepper [data-qty] {
+      font-weight: 700;
+      min-width: 22px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* -------- Floating cart button (bottom-center) -------- */
+    .shop-cart-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 850;
+      background: var(--kat-navy);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 12px 24px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      transition: transform var(--ease), box-shadow var(--ease);
+    }
+    .shop-cart-btn.has-items { display: inline-flex; }
+    .shop-cart-btn:hover { transform: translateX(-50%) translateY(-2px); }
+    .shop-cart-btn .cart-count-badge {
+      background: var(--kat-gold);
+      color: var(--kat-navy-dark);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: 0.78rem;
+      min-width: 22px;
+      text-align: center;
+    }
+    @media (max-width: 576px) {
+      .shop-cart-btn { padding: 12px; min-width: 56px; justify-content: center; }
+      .shop-cart-btn .cart-label { display: none; }
+    }
+
+    /* -------- Cart modal -------- */
+    .shop-cart-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 29, 64, 0.6);
+      z-index: 950;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4);
+    }
+    .shop-cart-modal-overlay.open { display: flex; }
+
+    .shop-cart-modal {
+      background: #fff;
+      border-radius: var(--radius-md);
+      max-width: 540px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: var(--space-5);
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+    .shop-cart-modal h3 {
+      margin: 0 0 6px;
+      font-size: 1.3rem;
+      color: var(--kat-navy);
+      padding-right: 30px;
+    }
+    .shop-cart-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--kat-gray-100);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      color: var(--kat-gray-500);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .shop-cart-modal-close:hover { background: var(--kat-gray-200); }
+
+    .shop-cart-items { margin-top: var(--space-3); }
+
+    .shop-cart-item {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--kat-gray-100);
+      font-size: 0.92rem;
+    }
+    .shop-cart-item-name {
+      font-weight: 600;
+      color: var(--kat-gray-900);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .shop-cart-item-qty { color: var(--kat-gray-500); font-size: 0.88rem; }
+    .shop-cart-item-price {
+      font-weight: 700;
+      color: var(--kat-navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .shop-cart-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      margin-top: 4px;
+      border-top: 2px solid var(--kat-navy);
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--kat-navy);
+    }
+
+    .shop-cart-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: var(--space-4);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--kat-gray-200);
+      flex-wrap: wrap;
+    }
+    .shop-cart-actions .btn {
+      flex: 1 1 auto;
+      min-width: 120px;
+      font-size: 0.9rem;
+      padding: 12px 16px;
+    }
+
+    @media (max-width: 576px) {
+      .shop-cart-modal { padding: var(--space-4); }
+      .shop-cart-actions { flex-direction: column; }
+      .shop-cart-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       HEADER
+       ========================================================= -->
+  <header class="kat-header">
+
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <div class="social-icons-top">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        <div class="topbar-links">
+          <a href="apply.html"><i class="fa-solid fa-graduation-cap"></i> Apply Now</a>
+          <a href="portal.html"><i class="fa-solid fa-right-to-bracket"></i> Student Portal</a>
+          <a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="infobar">
+      <div class="container infobar-inner">
+        <a href="index.html" class="kat-logo">
+          <img src="assets/images/logo/logo.png" alt="Katikamu SDA Secondary School crest" class="kat-logo-img">
+          <span class="kat-logo-text">
+            <span class="name">Katikamu SDA SS</span>
+            <span class="tagline">Nakaseke · Fear God And Strive</span>
+          </span>
+        </a>
+        <div class="infobar-contact">
+          <div class="infobar-item">
+            <span class="icon-circle-mini"><i class="fa-solid fa-phone"></i></span>
+            <span>
+              <span class="label">Call Us</span>
+              <span class="value">[+256 705 765 614]</span>
+            </span>
+          </div>
+          <div class="infobar-item">
+            <span class="icon-circle-mini"><i class="fa-solid fa-envelope"></i></span>
+            <span>
+              <span class="label">Email</span>
+              <span class="value">[info@katikamusda.ac.ug]</span>
+            </span>
+          </div>
+          <div class="infobar-item">
+            <span class="icon-circle-mini"><i class="fa-solid fa-location-dot"></i></span>
+            <span>
+              <span class="label">Location</span>
+              <span class="value">Nakaseke District, Uganda</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-navbar" aria-label="Main navigation">
+      <div class="navbar-inner">
+
+        <a href="index.html" class="kat-logo navbar-logo">
+          <img src="assets/images/logo/logo.png" alt="Katikamu SDA SS" class="kat-logo-img">
+          <span class="kat-logo-text">
+            <span class="name">Katikamu SDA SS</span>
+            <span class="tagline">Fear God And Strive</span>
+          </span>
+        </a>
+
+        <div class="kat-nav">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li>
+              <a href="about.html">About <i class="fa-solid fa-chevron-down chev"></i></a>
+              <div class="dropdown-panel">
+                <a href="about.html">Our School</a>
+                <a href="history.html">History &amp; Milestones</a>
+                <a href="mission-vision.html">Mission, Vision &amp; Values</a>
+                <a href="anthem.html">School Anthem</a>
+                <a href="governance.html">Governance</a>
+                <a href="staff.html">Staff Directory</a>
+              </div>
+            </li>
+            <li>
+              <a href="academics.html">Academics <i class="fa-solid fa-chevron-down chev"></i></a>
+              <div class="dropdown-panel">
+                <a href="academics.html">Overview</a>
+                <a href="subjects.html">Subjects</a>
+                <a href="departments.html">Departments</a>
+                <a href="timetable.html">Timetables</a>
+                <a href="calendar.html">Academic Calendar</a>
+              </div>
+            </li>
+            <li>
+              <a href="admissions.html">Admissions <i class="fa-solid fa-chevron-down chev"></i></a>
+              <div class="dropdown-panel">
+                <a href="admissions.html">Overview</a>
+                <a href="requirements.html">Requirements</a>
+                <a href="fees.html">Fee Structure</a>
+                <a href="apply.html">Apply Now</a>
+                <a href="admission-lists.html">Admission Lists</a>
+                <a href="faq.html">FAQ</a>
+              </div>
+            </li>
+            <li>
+              <a href="student-life.html">Student Life <i class="fa-solid fa-chevron-down chev"></i></a>
+              <div class="dropdown-panel">
+                <a href="student-life.html">Overview</a>
+                <a href="clubs.html">Clubs &amp; Societies</a>
+                <a href="sports.html">Sports</a>
+              </div>
+            </li>
+            <li>
+              <a href="news.html">News &amp; Events <i class="fa-solid fa-chevron-down chev"></i></a>
+              <div class="dropdown-panel">
+                <a href="news.html">Latest News</a>
+                <a href="events.html">Upcoming Events</a>
+                <a href="gallery.html">Photo Gallery</a>
+              </div>
+            </li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="navbar-right">
+          <form class="nav-search" role="search" onsubmit="return false;">
+            <input type="search" placeholder="Search..." aria-label="Search">
+            <button type="submit" aria-label="Submit search"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </form>
+          <button class="hamburger-btn" aria-label="Open menu" id="hamburgerBtn">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+      </div>
+    </nav>
+
+  </header>
+
+  <!-- =========================================================
+       MOBILE SIDEBAR
+       ========================================================= -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <aside class="mobile-sidebar" id="mobileSidebar" aria-label="Mobile navigation">
+    <div class="mobile-sidebar-head">
+      <a href="index.html" class="kat-logo">
+        <img src="assets/images/logo/logo.png" alt="Katikamu SDA SS">
+      </a>
+      <button class="close-btn" aria-label="Close menu" id="mobileClose">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="mobile-sidebar-body">
+      <a href="index.html">Home</a>
+
+      <div class="section-label">About</div>
+      <a href="about.html">Our School</a>
+      <a href="history.html" class="sub">History &amp; Milestones</a>
+      <a href="mission-vision.html" class="sub">Mission, Vision &amp; Values</a>
+      <a href="anthem.html" class="sub">School Anthem</a>
+      <a href="governance.html" class="sub">Governance</a>
+      <a href="staff.html" class="sub">Staff Directory</a>
+
+      <div class="section-label">Academics</div>
+      <a href="academics.html">Academics Overview</a>
+      <a href="subjects.html" class="sub">Subjects</a>
+      <a href="departments.html" class="sub">Departments</a>
+      <a href="timetable.html" class="sub">Timetables</a>
+      <a href="calendar.html" class="sub">Academic Calendar</a>
+
+      <div class="section-label">Admissions</div>
+      <a href="admissions.html">Admissions Overview</a>
+      <a href="requirements.html" class="sub">Requirements</a>
+      <a href="fees.html" class="sub">Fee Structure</a>
+      <a href="apply.html" class="sub">Apply Now</a>
+      <a href="admission-lists.html" class="sub">Admission Lists</a>
+      <a href="faq.html" class="sub">FAQ</a>
+
+      <div class="section-label">Student Life</div>
+      <a href="student-life.html">Student Life</a>
+      <a href="clubs.html" class="sub">Clubs &amp; Societies</a>
+      <a href="sports.html" class="sub">Sports</a>
+
+      <div class="section-label">News &amp; Events</div>
+      <a href="news.html">Latest News</a>
+      <a href="events.html">Upcoming Events</a>
+      <a href="gallery.html">Photo Gallery</a>
+
+      <div class="section-label">More</div>
+      <a href="policies.html">School Policies</a>
+      <a href="shop.html" class="active">School Shop</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+    <div class="mobile-sidebar-foot">
+      <a href="apply.html" class="btn btn-accent">Apply Now</a>
+      <a href="contact.html" class="btn btn-outline-navy">Contact</a>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       MAIN
+       ========================================================= -->
+  <main>
+
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
+    <section class="hero hero-sm"
+             style="background-image: url('assets/images/hero/hero-about.jpg');"
+             aria-labelledby="shopHeroHeading">
+      <div class="hero-inner container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> &nbsp;/&nbsp; <span>School Shop</span>
+        </nav>
+        <span class="hero-badge">School Shop</span>
+        <h1 id="shopHeroHeading">School Shop</h1>
+        <p class="lead">Everything your child needs — uniforms, books, stationery and boarding items, all available from the school shop.</p>
+      </div>
+
+      <div class="wave-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+          <path d="M0,80 C240,140 480,140 720,80 C960,20 1200,20 1440,80 L1440,140 L0,140 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PRODUCTS GRID
+         ===================================================== -->
+    <section aria-labelledby="shopHeading">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Browse &amp; Order</span>
+          <h2 id="shopHeading">Shop With Us</h2>
+          <p>Add items to your order using the + and − buttons. When you're done, click <strong>View Order</strong> at the bottom of the page to send us your order via WhatsApp or email.</p>
+        </div>
+
+        <div class="shop-grid" id="shopGrid">
+
+          <!-- ============ UNIFORMS ============ -->
+
+          <div class="shop-card card"
+               data-product-id="shirt"
+               data-name="School Shirt"
+               data-price="15000">
+            <img src="assets/images/shop/shirt.jpg" alt="School Shirt" loading="lazy">
+            <div class="body">
+              <h4 class="shop-name">School Shirt</h4>
+              <p class="description">Official white school shirt with embroidered school crest.</p>
+              <div class="shop-price">UGX 15,000</div>
+              <div class="qty-stepper">
+                <button type="button" aria-label="Decrease quantity" data-action="dec">
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+                <span data-qty>0</span>
+                <button type="button" aria-label="Increase quantity" data-action="inc">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="shop-card card"
+               data-product-id="trousers"
+               data-name="School Trousers or Skirt"
+               data-price="25000">
+            <img src="assets/images/shop/trousers.jpg" alt="School Trousers or Skirt" loading="lazy">
+            <div class="body">
+              <h4 class="shop-name">School Trousers or Skirt</h4>
+              <p class="description">Navy trousers (boys) or skirt (girls) — official uniform.</p>
+              <div class="shop-price">UGX 25,000</div>
+              <div class="qty-stepper">
+                <button type="button" aria-label="Decrease quantity" data-action="dec">
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+                <span data-qty>0</span>
+                <button type="button" aria-label="Increase quantity" data-action="inc">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="shop-card card"
+               data-product-id="sweater"
+               data-name="School Sweater"
+               data-price="30000">
+            <img src="assets/images/shop/sweater.jpg" alt="School Sweater" loading="lazy">
+            <div class="body">
+              <h4 class="shop-name">School Sweater</h4>
+              <p class="description">Navy sweater with embroidered school crest.</p>
+              <div class="shop-price">UGX 30,000</div>
+              <div class="qty-stepper">
+                <button type="button" aria-label="Decrease quantity" data-action="dec">
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+                <span data-qty>0</span>
+                <button type="button" aria-label="Increase quantity" data-action="inc">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="shop-card card"
+               data-product-id="tie"
+               data-name="School Tie"
+               data-price="5000">
+            <img src="assets/images/shop/tie.jpg" alt="School Tie" loading="lazy">
+            <div class="body">
+              <h4 class="shop-name">School Tie</h4>
+              <p class="description">Official school tie — striped in school colours.</p>
+              <div class="shop-price">UGX 5,000</div>
+              <div class="qty-stepper">
+                <button type="button" aria-label="Decrease quantity" data-action="dec">
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+                <span data-qty>0</span>
+                <button type="button" aria-label="Increase quantity" data-action="inc">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="shop-card card"
+               data-product-id="socks"
+               data-name="School Socks"
+               data-price="4000">
+            <img src="assets/images/shop/socks.jpg" alt="School Socks" loading="lazy">
+            <div class="body">
+              <h4 class="shop-name">School Socks</h4>
+              <p class="description">Pack of 2 pairs — grey/navy socks for daily wear.</p>
+              <div class="shop-price">UGX 4,000</div>
+              <div class="qty-stepper">
+                <button type="button" aria-label="Decrease quantity" data-action="dec">
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+                <span data-qty>0</span>
+                <button type="button" aria-label="Increase quantity" data-action="inc">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="shop-card card"
+               data-product-id="pe-kit"
+               data-name="PE Kit"
+               data-price="20000">
+            <img src="assets/images/shop/pe-kit.jpg" alt="PE Kit" loading="lazy">
+            <div class="body">
+              <h4 class="shop-name">PE Kit</h4>
+              <p class="description">T-shirt and shorts set — for PE and sports lessons.</p>
+              <div class="shop-price">UGX 20,000</div>
+              <div class="qty-stepper">
+                <button type="button" aria-label="Decrease quantity" data-action="dec">
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+                <span data-qty>0</span>
+                <button type="button" aria-label="Increase quantity" data-action="inc">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ BOOKS & STATIONERY ============ -->
+
+          <div class="shop-card card"
+               data-product-id="exercise-books"
+               data-name="Exercise Books (Pack of 10)"
+               data-price="15000">
+            <img src="assets/images/shop/exercise-books.jpg" alt="Exercise Books" loading="lazy">
+            <div class="body">
+              <h4 class="shop-name">Exercise Books (Pack of 10)</h4>
+              <p class="description">A5 exercise books, 48 pages each — enough for a term.</p>
+              <div class="shop-price">UGX 15,000</div>
+              <div class="qty-stepper">
+                <button type="button" aria-label="Decrease quantity" data-action="dec">
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+                <span data-qty>0</span>
+                <button type="button" aria-label="Increase quantity" data-action="inc">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="shop-card card"
+               data-product-id="textbooks"
+               data-name="Textbook Set"
+               data-price="50000">
+            <img src="assets/images/shop/textbooks.jpg" alt="Textbook Set" loading="lazy">
+            <div class="body">
+              <h4 class="shop-name">Textbook Set</h4>
+              <p class="description">Core textbooks for the year (specific to your class).</p>
+              <div class="shop-price">UGX 50,000</div>
+              <div class="qty-stepper">
+                <button type="button" aria-label="Decrease quantity" data-action="dec">
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+                <span data-qty>0</span>
+                <button type="button" aria-label="Increase quantity" data-action="inc">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="shop-card card"
+               data-product-id="stationery"
+               data-name="Stationery Kit"
+               data-price="25000">
+            <img src="assets/images/shop/stationery.jpg" alt="Stationery Kit" loading="lazy">
+            <div class="body">
+              <h4 class="shop-name">Stationery Kit</h4>
+              <p class="description">Pens, pencils, ruler, geometry set, eraser and sharpener.</p>
+              <div class="shop-price">UGX 25,000</div>
+              <div class="qty-stepper">
+                <button type="button" aria-label="Decrease quantity" data-action="dec">
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+                <span data-qty>0</span>
+                <button type="button" aria-label="Increase quantity" data-action="inc">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ BOARDING ITEMS ============ -->
+
+          <div class="shop-card card"
+               data-product-id="mattress"
+               data-name="Mattress"
+               data-price="80000">
+            <img src="assets/images/shop/mattress.jpg" alt="Mattress" loading="lazy">
+            <div class="body">
+              <h4 class="shop-name">Mattress</h4>
+              <p class="description">Single foam mattress for the dormitory.</p>
+              <div class="shop-price">UGX 80,000</div>
+              <div class="qty-stepper">
+                <button type="button" aria-label="Decrease quantity" data-action="dec">
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+                <span data-qty>0</span>
+                <button type="button" aria-label="Increase quantity" data-action="inc">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="shop-card card"
+               data-product-id="metal-box"
+               data-name="Metal Box"
+               data-price="45000">
+            <img src="assets/images/shop/metal-box.jpg" alt="Metal Box" loading="lazy">
+            <div class="body">
+              <h4 class="shop-name">Metal Box</h4>
+              <p class="description">Strong metal trunk for storing personal items (boarders).</p>
+              <div class="shop-price">UGX 45,000</div>
+              <div class="qty-stepper">
+                <button type="button" aria-label="Decrease quantity" data-action="dec">
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+                <span data-qty>0</span>
+                <button type="button" aria-label="Increase quantity" data-action="inc">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="shop-card card"
+               data-product-id="toiletries"
+               data-name="Toiletries Kit"
+               data-price="25000">
+            <img src="assets/images/shop/toiletries.jpg" alt="Toiletries Kit" loading="lazy">
+            <div class="body">
+              <h4 class="shop-name">Toiletries Kit</h4>
+              <p class="description">Bucket, basin, soap, toothpaste, toothbrush, tissue and more.</p>
+              <div class="shop-price">UGX 25,000</div>
+              <div class="qty-stepper">
+                <button type="button" aria-label="Decrease quantity" data-action="dec">
+                  <i class="fa-solid fa-minus"></i>
+                </button>
+                <span data-qty>0</span>
+                <button type="button" aria-label="Increase quantity" data-action="inc">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /.shop-grid -->
+
+        <p style="font-size:0.85rem; color:var(--kat-gray-300); margin-top: var(--space-4); text-align:center;">
+          <i class="fa-solid fa-circle-info"></i>
+          <em>Prices shown are current for [2026]. For a full price list or bulk orders, contact the bursar.</em>
+        </p>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         HOW IT WORKS — numbered list
+         ===================================================== -->
+    <section class="bg-offwhite" aria-labelledby="howHeading">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">How Ordering Works</span>
+          <h2 id="howHeading">Four Simple Steps</h2>
+          <p>Our shop works on a request-and-collect basis — no online payment needed.</p>
+        </div>
+
+        <ol class="numbered-list">
+
+          <li>
+            <div class="num-badge">1</div>
+            <div>
+              <strong>Add Items to Your Order</strong>
+              <span>Use the + and − buttons on any product to add it to your order. The floating cart at the bottom of the page updates automatically.</span>
+            </div>
+          </li>
+
+          <li>
+            <div class="num-badge">2</div>
+            <div>
+              <strong>Review Your Order</strong>
+              <span>Click the <strong>View Order</strong> button at the bottom of the page to see everything you've selected, with prices and total.</span>
+            </div>
+          </li>
+
+          <li>
+            <div class="num-badge">3</div>
+            <div>
+              <strong>Add Your Details</strong>
+              <span>Enter your name and class (or your child's name and class) so we know who the order is for.</span>
+            </div>
+          </li>
+
+          <li>
+            <div class="num-badge">4</div>
+            <div>
+              <strong>Send &amp; Collect</strong>
+              <span>Send your order via WhatsApp or email — we'll confirm availability and payment details. Collect from the school shop and pay on collection.</span>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         INFO BANNER — bulk orders
+         ===================================================== -->
+    <section class="info-banner" aria-labelledby="bulkHeading">
+      <div class="container">
+        <div class="icon-badge"><i class="fa-solid fa-truck-fast"></i></div>
+        <h3 id="bulkHeading">Bulk Orders &amp; Special Requests</h3>
+        <p>Ordering for a group, a class or a boarding house? Contact the bursar for bulk discounts and special arrangements.</p>
+        <div class="ctas">
+          <a href="contact.html" class="btn btn-gold">Contact the Bursar</a>
+          <a href="fees.html" class="btn btn-outline">View Fee Structure</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CTA BANNER
+         ===================================================== -->
+    <section class="cta-banner" aria-labelledby="ctaHeading">
+      <div class="container">
+        <div class="icon-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+        <span class="eyebrow gold">Ready to Apply?</span>
+        <h2 id="ctaHeading">New to Katikamu? Start Your Application</h2>
+        <p>Apply today — and shop for everything your child needs to begin their journey with us.</p>
+        <div class="ctas">
+          <a href="apply.html" class="btn btn-gold">Apply Now</a>
+          <a href="requirements.html" class="btn btn-outline">View Requirements</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="kat-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <div class="logo-row">
+            <img src="assets/images/logo/logo.png" alt="Katikamu SDA Secondary School">
+            <div>
+              <div style="color:#fff;font-weight:800;font-size:1rem;">Katikamu SDA SS</div>
+              <div style="font-size:0.72rem;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.06em;">Nakaseke, Uganda</div>
+            </div>
+          </div>
+          <p class="motto">Fear God And Strive</p>
+          <p>A Seventh-day Adventist secondary school dedicated to academic excellence, Christian character and service to community.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="academics.html">Academics</a></li>
+            <li><a href="admissions.html">Admissions</a></li>
+            <li><a href="student-life.html">Student Life</a></li>
+            <li><a href="news.html">News &amp; Events</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="fees.html">Fee Structure</a></li>
+            <li><a href="timetable.html">Timetables</a></li>
+            <li><a href="calendar.html">Academic Calendar</a></li>
+            <li><a href="admission-lists.html">Admission Lists</a></li>
+            <li><a href="policies.html">School Policies</a></li>
+            <li><a href="shop.html">School Shop</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>P.O. Box [XXX],<br>Nakaseke District, Uganda</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <span>[+256 705 765 614]</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span>[info@katikamusda.ac.ug]</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; <span id="copyrightYear">2025</span> Katikamu SDA Secondary School, Nakaseke. All rights reserved.</div>
+        <div>
+          <a href="policies.html">Policies</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FLOATING WHATSAPP
+       ========================================================= -->
+  <button class="whatsapp-bubble" aria-label="Chat with us on WhatsApp" id="whatsappBubble">
+    <i class="fa-brands fa-whatsapp"></i>
+  </button>
+  <div class="whatsapp-panel" id="whatsappPanel" role="dialog" aria-label="WhatsApp chat">
+    <div class="whatsapp-head">
+      <img src="assets/images/logo/logo.png" alt="Katikamu SDA SS">
+      <div class="whatsapp-head-text">
+        <strong>Katikamu SDA SS</strong>
+        <span>Typically replies within a few hours</span>
+      </div>
+      <button aria-label="Close chat" id="whatsappClose"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="whatsapp-body">
+      <div class="whatsapp-greeting">
+        Hello! 👋 How can we help you today?
+      </div>
+    </div>
+    <form class="whatsapp-input-row" id="whatsappForm">
+      <input type="text" placeholder="Type a message..." aria-label="Message" id="whatsappInput">
+      <button type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+  </div>
+
+  <!-- =========================================================
+       BACK TO TOP
+       ========================================================= -->
+  <button class="back-to-top" aria-label="Back to top" id="backToTop">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- =========================================================
+       CART BUTTON (floating, bottom-center)
+       ========================================================= -->
+  <button class="shop-cart-btn" id="shopCartBtn" aria-label="View your order">
+    <i class="fa-solid fa-cart-shopping"></i>
+    <span class="cart-label">View Order</span>
+    <span class="cart-count-badge">0</span>
+  </button>
+
+  <!-- =========================================================
+       CART MODAL
+       ========================================================= -->
+  <div class="shop-cart-modal-overlay" id="shopCartModal" role="dialog" aria-modal="true" aria-labelledby="shopCartModalTitle">
+    <div class="shop-cart-modal">
+      <button class="shop-cart-modal-close" aria-label="Close" id="shopCartClose">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <h3 id="shopCartModalTitle">Your Order</h3>
+      <p style="color:var(--kat-gray-500); font-size:0.9rem; margin:0 0 var(--space-4);">
+        Review your order, add your details, and send it to us via WhatsApp or email.
+      </p>
+
+      <div class="shop-cart-items" id="shopCartItems"></div>
+      <div id="shopCartTotals"></div>
+
+      <div class="form-group" style="margin-top: var(--space-4);">
+        <label for="shopCartName">Your Name</label>
+        <input type="text" id="shopCartName" class="form-control" placeholder="e.g. John Okello">
+      </div>
+      <div class="form-group">
+        <label for="shopCartClass">Your Class</label>
+        <input type="text" id="shopCartClass" class="form-control" placeholder="e.g. Senior 2 · Day / Boarding">
+      </div>
+
+      <div class="shop-cart-actions">
+        <button type="button" class="btn btn-outline-navy" id="shopCartClear">
+          <i class="fa-solid fa-trash"></i> Clear
+        </button>
+        <button type="button" class="btn btn-accent" id="shopCartSendWA">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </button>
+        <button type="button" class="btn btn-outline-navy" id="shopCartSendEmail">
+          <i class="fa-solid fa-envelope"></i> Email
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/whatsapp.js"></script>
+  <script src="assets/js/shop.js"></script>
+
+</body>
+</html>
