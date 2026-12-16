@@ -224,7 +224,7 @@ section { padding: var(--space-7) 0; }
 .kat-header { background: transparent; }
 
 /* --- Logo (both instances: infobar + navbar) --- */
-.kat-logo { display: flex; align-items: center; gap: 12px; }
+.kat-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .kat-logo-img {
   height: 48px !important;
   width: 48px !important;
@@ -243,17 +243,29 @@ section { padding: var(--space-7) 0; }
   padding: 4px;
   box-shadow: 0 2px 6px rgba(0,0,0,0.15);
 }
-.kat-logo-text { line-height: 1.1; }
+
+/* Force stacked name + tagline cleanly on all screens */
+.kat-logo-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.15;
+  text-align: left;
+}
 .kat-logo-text .name {
+  display: block;
   font-family: 'Poppins', sans-serif;
   font-weight: 800;
   font-size: 1.05rem;
   letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 .kat-logo-text .tagline {
+  display: block;
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
 /* --- Top utility bar --- */
@@ -1803,7 +1815,6 @@ textarea.form-control { resize: vertical; min-height: 120px; }
 }
 .form-submit-row .btn { min-width: 160px; }
 
-/* Apply / Contact form cards & field options */
 .apply-form-card,
 .contact-form-card {
   background: #fff;
@@ -2086,6 +2097,7 @@ textarea.form-control { resize: vertical; min-height: 120px; }
 .info-card-grid {
   display: grid;
   gap: var(--space-4);
+  min-width: 0;
 }
 .info-card-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
 .info-card-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
@@ -2100,6 +2112,7 @@ textarea.form-control { resize: vertical; min-height: 120px; }
   transition: all var(--ease);
   position: relative;
   overflow: hidden;
+  min-width: 0;
 }
 .info-card-photo {
   width: 100%;
@@ -2156,6 +2169,7 @@ textarea.form-control { resize: vertical; min-height: 120px; }
   font-size: 0.82rem;
   font-weight: 700;
   color: var(--kat-navy);
+  word-break: break-word;
 }
 
 /* Student Life — keep icon colour cycle across 6 cards */
@@ -3442,12 +3456,15 @@ a.event-card:hover h4 { color: var(--kat-maroon); }
 /* =========================================================
    RESPONSIVE BREAKPOINTS
    ========================================================= */
+
+/* --- Tablet: ≤ 991px --- */
 @media (max-width: 991px) {
   .topbar, .infobar { display: none; }
   .navbar-logo { display: flex; opacity: 1; }
   .nav-search { display: none; }
   .kat-nav > ul { display: none; }
   .hamburger-btn { display: block; }
+
   .discover-strip-grid { grid-template-columns: 1fr; }
   .discover-text { order: -1; text-align: center; }
   .btn-white-block { margin: 0 auto; }
@@ -3469,9 +3486,16 @@ a.event-card:hover h4 { color: var(--kat-maroon); }
   .main-navbar { margin: 0; width: 100%; border-radius: 0; }
   .members-grid { grid-template-columns: repeat(2, 1fr); }
   .staff-grid { grid-template-columns: repeat(2, 1fr); }
-  .info-card-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+
+  /* Force 2 columns on tablet even if inline style says 4 */
+  .info-card-grid.cols-4,
+  .info-card-grid.cols-3,
+  .info-card-grid.cols-2 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
 }
 
+/* --- Small tablet: ≤ 900px --- */
 @media (max-width: 900px) {
   .mv-split { grid-template-columns: 1fr; }
   .values-grid { grid-template-columns: repeat(2, 1fr); }
@@ -3479,25 +3503,61 @@ a.event-card:hover h4 { color: var(--kat-maroon); }
   .policy-hub-section { display: none !important; }
 }
 
+/* --- Medium: ≤ 850px --- */
 @media (max-width: 850px) {
   .profile-grid { grid-template-columns: 1fr; }
   .profile-photo-frame { max-width: 340px; margin: 0 auto; }
 }
 
+/* --- Phone / narrow tablet: ≤ 768px --- */
 @media (max-width: 768px) {
+  /* Force 1 column on phones even if inline style says 4 or 3 */
   .info-card-grid.cols-2,
   .info-card-grid.cols-3,
-  .info-card-grid.cols-4 { grid-template-columns: 1fr; }
+  .info-card-grid.cols-4 {
+    grid-template-columns: 1fr !important;
+  }
   .accreditation-strip { flex-direction: column; text-align: center; }
 }
 
+/* --- Small: ≤ 700px --- */
 @media (max-width: 700px) {
   .responsibility-grid { grid-template-columns: 1fr; }
 }
 
+/* --- Phone: ≤ 576px --- */
 @media (max-width: 576px) {
   h1 { font-size: 2rem; }
   .hero h1 { font-size: 2rem; }
+
+  /* Mobile header / logo sizing */
+  .navbar-inner {
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .navbar-logo {
+    gap: 8px;
+    min-width: 0;
+  }
+  .navbar-logo .kat-logo-img {
+    height: 38px !important;
+    width: 38px !important;
+    min-height: 38px !important;
+    min-width: 38px !important;
+    max-height: 38px !important;
+    max-width: 38px !important;
+  }
+  .navbar-logo .kat-logo-text {
+    min-width: 0;
+  }
+  .navbar-logo .kat-logo-text .name {
+    font-size: 0.92rem;
+  }
+  .navbar-logo .kat-logo-text .tagline {
+    font-size: 0.58rem;
+    letter-spacing: 0.04em;
+  }
+
   .discover-cards { grid-template-columns: repeat(2, 1fr); }
   .stats-grid { grid-template-columns: 1fr; }
   .stat-number { font-size: 2.2rem; }
@@ -3539,6 +3599,7 @@ a.event-card:hover h4 { color: var(--kat-maroon); }
   .auth-panel { padding: var(--space-5) var(--space-4); }
 }
 
+/* --- Extra small: ≤ 480px --- */
 @media (max-width: 480px) {
   .values-grid { grid-template-columns: 1fr; }
 }
